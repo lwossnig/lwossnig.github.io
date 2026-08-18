@@ -1,0 +1,12 @@
+{
+  "name": "leonard-wossnig-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "validate": "python3 scripts/validate.py && node scripts/validate-fractals.mjs",
+    "refresh-writing": "node scripts/refresh-writing.mjs",
+    "serve": "python3 -m http.server 8080",
+    "stage": "python3 scripts/stage.py"
+  }
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lwossnig.github.io/sitemap.xml
