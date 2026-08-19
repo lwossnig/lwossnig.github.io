@@ -1,0 +1,128 @@
+[
+  {
+    "id": "recursive-self-improvement-2026",
+    "title": "Recursive Self-Improvement, Model Advances and Implications for AI Products in 2026",
+    "date": "2026-07-16",
+    "source": "personal",
+    "topics": [
+      "Recursive improvement",
+      "AI products",
+      "Strategy"
+    ],
+    "summary": "What recursive model improvement means for application companies: intelligence and harnesses commoditise, while proprietary outcomes, evals, workflow knowledge, trust and feedback loops can compound.",
+    "url": "https://medium.com/@leowossnig/recursive-self-improvement-model-advances-and-implications-for-ai-products-in-2026-4a6c4069a052?postPublishedType=repub",
+    "featured": true
+  },
+  {
+    "id": "ai-economy",
+    "title": "Who Will Own the AI Economy?",
+    "date": "2026-06-07",
+    "source": "personal",
+    "topics": [
+      "AI economics",
+      "Policy",
+      "Ownership"
+    ],
+    "summary": "When AI performs the work, the durable value may sit in mobile intellectual-property rents. The essay asks how owner and importer economies should respond differently.",
+    "url": "https://medium.com/@leowossnig/who-will-own-the-ai-economy-4726ed68c43c",
+    "featured": true
+  },
+  {
+    "id": "defensibility-ai",
+    "title": "Defensibility in the Age of AI (2026)",
+    "date": "2026-04-18",
+    "source": "forgent",
+    "topics": [
+      "Company building",
+      "Strategy",
+      "AI applications"
+    ],
+    "summary": "What remains defensible as foundation-model providers move up the stack and implementation costs compress: data, networks, relationships and accumulated product judgement.",
+    "url": "https://forgent.medium.com/defensibility-in-the-age-of-ai-2026-81dc59566dc8",
+    "featured": true
+  },
+  {
+    "id": "autonomous-agents-procurement",
+    "title": "Autonomous Agents: Procurement and Bid Management Are Next",
+    "date": "2026-04-14",
+    "source": "forgent",
+    "topics": [
+      "AI agents",
+      "Procurement",
+      "Organisations"
+    ],
+    "summary": "Why document-heavy, rules-based and verifiable procurement workflows are structurally suited to agentic automation, and why organisational learning compounds.",
+    "url": "https://forgent.medium.com/autonomous-agents-procurement-and-bid-management-are-next-8d334be69a93",
+    "featured": true
+  },
+  {
+    "id": "ai-enabled-teams",
+    "title": "Building AI-Enabled Engineering, Product & Design Teams in 2026",
+    "date": "2026-04-08",
+    "source": "forgent",
+    "topics": [
+      "AI-native organisations",
+      "Engineering",
+      "Product"
+    ],
+    "summary": "Operating principles for teams rebuilding engineering, product and design workflows around increasingly autonomous systems.",
+    "url": "https://forgent.medium.com/building-ai-enabled-engineering-product-design-teams-in-2026-8587e568c0cf",
+    "featured": true
+  },
+  {
+    "id": "llm-extraction-mvp",
+    "title": "Beyond the Hype: Lessons Learned from Building an LLM-based Extraction MVP",
+    "date": "2025-05-26",
+    "source": "forgent",
+    "topics": [
+      "Applied AI",
+      "Evaluation",
+      "LLMs"
+    ],
+    "summary": "A practical account of model choice, chunking, evaluation and iteration while turning an extraction demo into a system with reliable recall.",
+    "url": "https://forgent.medium.com/beyond-the-hype-lessons-learned-from-building-an-llm-based-extraction-mvp-a969d4ac0fcf",
+    "featured": true
+  },
+  {
+    "id": "alphafold3",
+    "title": "AlphaFold3: What’s next in computational drug discovery? (Part 1 of 2)",
+    "date": "2024-10-07",
+    "source": "personal",
+    "topics": [
+      "Drug discovery",
+      "Scientific ML",
+      "AlphaFold"
+    ],
+    "summary": "A measured assessment of AlphaFold 3, its evaluation limitations, failure modes, data constraints and the open problem of moving from structure toward function.",
+    "url": "https://medium.com/@leowossnig/alphafold3-whats-next-in-computational-drug-discovery-2da534c0845e",
+    "featured": false
+  },
+  {
+    "id": "open-innovation-dd",
+    "title": "The Importance of Open Innovation in Drug Discovery",
+    "date": "2024-02-26",
+    "source": "personal",
+    "topics": [
+      "Open science",
+      "Drug discovery",
+      "Evaluation"
+    ],
+    "summary": "Lessons from the CACHE competition and an argument for transparent, independent benchmarking, including a public challenge for computational antibody design.",
+    "url": "https://medium.com/@leowossnig/the-importance-of-open-innovation-in-drug-discovery-lessons-from-the-cache-competition-and-a-call-98d4d5fed839",
+    "featured": false
+  },
+  {
+    "id": "ai-dd-success",
+    "title": "AI in DD: where are the success stories?",
+    "date": "2023-10-23",
+    "source": "personal",
+    "topics": [
+      "Drug discovery",
+      "Scientific ML",
+      "Evidence"
+    ],
+    "summary": "A distinction between where machine learning already improves individual discovery stages and claims that cannot yet be supported by clinical outcomes.",
+    "url": "https://medium.com/@leowossnig/ai-in-dd-where-are-the-success-stories-1a668a145711",
+    "featured": false
+  }
+]

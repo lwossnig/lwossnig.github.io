@@ -1,0 +1,206 @@
+[
+  {
+    "id": "recursive-improvement",
+    "number": "01",
+    "title": "Learning systems & recursive improvement",
+    "short": "How systems improve themselves, and how environments, rewards and evaluators define what improvement means.",
+    "statement": "Self-improvement is never abstract: a system improves relative to an environment, an objective and an evaluator. The continuum runs from a model refining an output, through agents improving their tools and harnesses, to AI contributing to the next generation of AI. The question is not only whether the loop closes, but who sets the reward, what evidence survives each cycle, where bottlenecks move and whether capability compounds without judgement and control decaying.",
+    "questions": [
+      "What exactly is improving: the response, policy, evaluator, harness, research process or successor, and against whose objective?",
+      "How do environment, reward design and verification distinguish genuine improvement from local overfitting or self-confirming drift?",
+      "Where does human judgement remain binding as agents execute more of AI research and product development?",
+      "Which bottlenecks disappear, and which simply move, when an improvement loop accelerates?"
+    ],
+    "writing_ids": [
+      "recursive-self-improvement-2026",
+      "ai-enabled-teams",
+      "llm-extraction-mvp"
+    ],
+    "publication_ids": [
+      "barren-plateaus"
+    ],
+    "external_research": [
+      [
+        "When AI builds itself",
+        "Anthropic Institute · 2026",
+        "https://www.anthropic.com/institute/recursive-self-improvement"
+      ],
+      [
+        "Recursive Self-Improvement",
+        "Eliezer Yudkowsky · 2008",
+        "https://www.lesswrong.com/posts/JBadX7rwdcRFzGuju/recursive-self-improvement"
+      ],
+      [
+        "Speculations Concerning the First Ultraintelligent Machine",
+        "I. J. Good · 1965",
+        "https://vtechworks.lib.vt.edu/items/5085379d-b24c-424e-8861-e70a47b4b2fb/full"
+      ],
+      [
+        "Gödel Machines: Self-Referential Universal Problem Solvers",
+        "Jürgen Schmidhuber · 2003",
+        "https://arxiv.org/abs/cs/0309048"
+      ]
+    ],
+    "role_ids": [
+      "forgent-ai",
+      "labgenius"
+    ]
+  },
+  {
+    "id": "reliable-applied-ai",
+    "number": "02",
+    "title": "Applied AI",
+    "short": "Turning model capability into products that produce evidence, learn from use and remain dependable outside the demo.",
+    "statement": "Applied AI is product engineering under uncertainty. A useful system connects probabilistic models to domain context, tools, deterministic constraints, evaluation and human judgement. It must expose failure modes, learn from real outcomes and make each iteration more reliable, not merely more impressive.",
+    "questions": [
+      "What should be evaluated at the model, workflow and product levels?",
+      "Where should deterministic software, human review and policy constrain probabilistic components?",
+      "How can a product learn from use without silently amplifying its own mistakes?",
+      "What evidence turns a promising capability into a dependable product?"
+    ],
+    "writing_ids": [
+      "llm-extraction-mvp",
+      "autonomous-agents-procurement",
+      "open-innovation-dd"
+    ],
+    "publication_ids": [
+      "antibody-best-practices"
+    ],
+    "role_ids": [
+      "forgent-ai",
+      "labgenius",
+      "odyssey"
+    ]
+  },
+  {
+    "id": "compounding-ai-products",
+    "number": "03",
+    "title": "Compounding AI products",
+    "short": "How AI products turn outcomes, feedback, workflow knowledge and relationships into durable competitive advantage.",
+    "statement": "As model intelligence and harnesses commoditise, an application cannot rely on a temporary capability gap. What can compound is the private learning loop around the model: proprietary outcomes, corrections, domain workflows, customer trust, collaboration networks and judgement about what good means. The product should remain adaptable about models while retaining the data, traces and feedback that make each use improve the next.",
+    "questions": [
+      "Which assets improve with every use and remain proprietary as model capability diffuses?",
+      "How should evals, customer feedback, outcome traces and memory become one product learning loop?",
+      "When should an application own the data, tools and interaction layer while remaining flexible about models?",
+      "How do compounding product advantages translate into durable customer and company value?"
+    ],
+    "writing_ids": [
+      "recursive-self-improvement-2026",
+      "defensibility-ai",
+      "llm-extraction-mvp"
+    ],
+    "publication_ids": [],
+    "role_ids": [
+      "forgent-ai",
+      "labgenius",
+      "odyssey",
+      "rahko"
+    ]
+  },
+  {
+    "id": "scientific-machine-learning",
+    "number": "07",
+    "title": "AI for science",
+    "short": "Learning systems for drug discovery, robotics, biotechnology, chemistry, quantum systems and other evidence-constrained sciences.",
+    "statement": "Science makes the learning loop concrete: hypotheses meet expensive experiments, noisy measurements and the cost of being wrong. The useful system joins models, experiments, robotics and evaluation, whether machine learning is selecting the next antibody to test, guiding molecular design or helping us understand and use quantum systems.",
+    "questions": [
+      "How should teams learn when labels are sparse, expensive and biased by past experiments?",
+      "How can active learning and robotic automation close the loop between prediction and experiment?",
+      "Where can AI improve quantum systems, and where can quantum computation improve AI?",
+      "What evaluation standards show that an AI system is improving scientific decisions rather than only a benchmark?"
+    ],
+    "writing_ids": [
+      "alphafold3",
+      "open-innovation-dd",
+      "ai-dd-success"
+    ],
+    "publication_ids": [
+      "antibody-best-practices",
+      "thesis",
+      "statistical-limits",
+      "nystrom-hamiltonian",
+      "qml-classical-perspective"
+    ],
+    "role_ids": [
+      "ucl",
+      "labgenius",
+      "odyssey",
+      "rahko"
+    ]
+  },
+  {
+    "id": "ai-native-organisations",
+    "number": "06",
+    "title": "AI-native teams & organisations",
+    "short": "Designing work so people and increasingly autonomous agents amplify one another without surrendering judgement.",
+    "statement": "An AI-native organisation redesigns work around people and agents; speed alone is not the goal. Cognitive offloading becomes cognitive surrender when people accept an answer without an independent model of the problem or the evidence. At organisational scale that creates comprehension debt, weakens review and hides failure modes. Delegate end to end when objectives and outcomes are observable, errors are bounded or reversible, and an accountable owner can inspect the trace and intervene. Keep human framing, deliberate friction and explicit sign-off for ambiguous, strategic or consequential decisions. Conversations with advisers at Anthropic, DeepMind and OpenAI reinforce the same principle: expand the scope entrusted to agents, but expand evaluation, traceability, ownership and human understanding with it.",
+    "questions": [
+      "Which tasks should be delegated end to end, and where must people form an independent view before accepting an answer?",
+      "How should teams preserve comprehension, skill and product taste as agents produce more of the work?",
+      "What evals, observability, review gates and evidence let teams take on larger scopes without reliability collapsing?",
+      "How should multi-human, multi-agent systems share context, responsibility, authority and credit?"
+    ],
+    "writing_ids": [
+      "ai-enabled-teams",
+      "autonomous-agents-procurement",
+      "recursive-self-improvement-2026"
+    ],
+    "publication_ids": [],
+    "external_research": [
+      [
+        "Cognitive Surrender",
+        "Addy Osmani · 2026",
+        "https://addyosmani.com/blog/cognitive-surrender/"
+      ]
+    ],
+    "role_ids": [
+      "forgent-ai",
+      "advisory"
+    ]
+  },
+  {
+    "id": "ai-economics",
+    "number": "05",
+    "title": "AI, economics, society & sovereignty",
+    "short": "How AI changes economic power, work, ownership, public policy and the technological sovereignty of nations.",
+    "statement": "AI is not only a technical system; it is a social, economic and geopolitical one. The central questions are where durable surplus sits, who owns the rent-generating assets, which institutions can reach them and how much strategic autonomy remains for countries and companies that depend on foreign models, compute and platforms.",
+    "questions": [
+      "Which parts of AI value become competitive returns and which remain economic rents?",
+      "How should policy differ between countries that own automation and countries that import it?",
+      "Which capabilities must a nation retain to preserve meaningful technological sovereignty?",
+      "What forms of ownership make an automated economy politically and economically durable?"
+    ],
+    "writing_ids": [
+      "ai-economy",
+      "defensibility-ai"
+    ],
+    "publication_ids": [
+      "post-automation"
+    ],
+    "role_ids": []
+  },
+  {
+    "id": "company-building",
+    "number": "04",
+    "title": "Teams & organisations that improve",
+    "short": "How high-performing teams turn experience into better judgement, stronger capability and an organisation that improves itself.",
+    "statement": "A team or company is a learning system with people, capital, incentives and a deadline. High performance is not only individual talent or speed; it is the organisation's ability to turn customer, commercial and technical evidence into shared judgement, change its operating model and improve how it discovers what matters.",
+    "questions": [
+      "How do high-performing teams convert local discoveries into shared judgement without calcifying them into process?",
+      "Which incentives, feedback loops and structures help an organisation improve how it improves?",
+      "How should commercial, product and technical evidence meet in company strategy?",
+      "What structure lets a small team move quickly without accumulating organisational or comprehension debt?"
+    ],
+    "writing_ids": [
+      "ai-enabled-teams",
+      "autonomous-agents-procurement",
+      "defensibility-ai"
+    ],
+    "publication_ids": [],
+    "role_ids": [
+      "forgent-ai",
+      "rahko",
+      "advisory"
+    ]
+  }
+]

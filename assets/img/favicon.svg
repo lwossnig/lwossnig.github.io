@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="field" cx="28%" cy="18%" r="88%">
+      <stop offset="0" stop-color="#1b2320"/>
+      <stop offset="1" stop-color="#090b0b"/>
+    </radialGradient>
+    <radialGradient id="pearl" cx="32%" cy="25%" r="72%">
+      <stop offset="0" stop-color="#f5fff8"/>
+      <stop offset=".3" stop-color="#c8f1d8"/>
+      <stop offset=".72" stop-color="#6ba886"/>
+      <stop offset="1" stop-color="#2f6048"/>
+    </radialGradient>
+    <filter id="glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation=".75" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#field)"/>
+  <g fill="none" stroke="#91e4b1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 10.5 10.5 47.75h43z" stroke-opacity=".18" stroke-width="1.1"/>
+    <path d="M32 22.75 21 41.75h22z" stroke-opacity=".15" stroke-width=".8"/>
+  </g>
+  <g fill="url(#pearl)" filter="url(#glow)">
+    <!-- Three pearl triads form a compact Sierpiński-like recursive mark. -->
+    <circle cx="32" cy="13" r="2.35"/>
+    <circle cx="27.65" cy="20.55" r="1.55"/>
+    <circle cx="36.35" cy="20.55" r="1.55"/>
+
+    <circle cx="15.5" cy="41.5" r="2.35"/>
+    <circle cx="11.15" cy="49.05" r="1.55"/>
+    <circle cx="19.85" cy="49.05" r="1.55"/>
+
+    <circle cx="48.5" cy="41.5" r="2.35"/>
+    <circle cx="44.15" cy="49.05" r="1.55"/>
+    <circle cx="52.85" cy="49.05" r="1.55"/>
+
+    <circle cx="23.75" cy="29.25" r="1.75"/>
+    <circle cx="19.75" cy="36.1" r="1.15"/>
+    <circle cx="27.75" cy="36.1" r="1.15"/>
+
+    <circle cx="40.25" cy="29.25" r="1.75"/>
+    <circle cx="36.25" cy="36.1" r="1.15"/>
+    <circle cx="44.25" cy="36.1" r="1.15"/>
+
+    <circle cx="32" cy="43.55" r="1.75"/>
+    <circle cx="28" cy="50.4" r="1.15"/>
+    <circle cx="36" cy="50.4" r="1.15"/>
+  </g>
+  <circle cx="32" cy="32.15" r="1.15" fill="#f7fff9"/>
+</svg>

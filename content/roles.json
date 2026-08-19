@@ -1,0 +1,200 @@
+[
+  {
+    "id": "forgent-ai",
+    "period": "Current",
+    "company": "Forgent AI",
+    "title": "Co-founder & CTO",
+    "strapline": "A true agentic product for tender and bid teams.",
+    "company_text": "Forgent builds domain-specific AI agents that help teams find, qualify, win and deliver public and private tenders.",
+    "mandate": "As co-founder, shape company strategy, contribute to commercial strategy, set product and technical direction, and build a true agentic product and the organisation capable of improving it. This spans agent architecture, collaborative multi-agent systems and evals, as well as product engineering, AI engineering and self-improvement loops.",
+    "impact": [
+      "Company strategy and product direction across how Forgent helps teams find, qualify, win and deliver tenders.",
+      "Agent architecture, collaborative agentic systems, evals, observability and self-improvement loops for high-stakes work.",
+      "An AI-native product-engineering organisation connecting product, design, AI engineering and customer evidence."
+    ],
+    "tags": [
+      "Product engineering",
+      "AI engineering",
+      "Evals",
+      "Agents",
+      "Collaborative agentic systems",
+      "Organisation building"
+    ],
+    "links": [
+      [
+        "Forgent AI",
+        "https://www.forgent.ai/company/about"
+      ],
+      [
+        "Forgent writing",
+        "https://forgent.medium.com/"
+      ]
+    ]
+  },
+  {
+    "id": "labgenius",
+    "period": "Previously",
+    "company": "LabGenius",
+    "title": "Chief Technology Officer",
+    "strapline": "AI and robotics for drug discovery.",
+    "company_text": "LabGenius develops therapeutic antibodies by combining robotic automation, synthetic biology and machine learning in integrated cycles of design, building, testing and learning.",
+    "mandate": "Lead machine learning, data science, software engineering, bioinformatics and robotic laboratory automation as one technical organisation, while contributing AI and ML insight to drug-discovery strategy across programmes.",
+    "impact": [
+      "Built and scaled an integrated robotic laboratory and ML platform connecting computational design, experimental data and automation.",
+      "Used machine learning to predict the next high-performing candidate antibodies, closing the loop between design, building, testing and learning, and contributing to preclinical candidates.",
+      "Worked across drug-discovery projects and led multidisciplinary teams spanning machine learning, bioinformatics, software and robotics.",
+      "Partnered with CEO James Field to deliver LabGenius’ £35M (~$40M) Series B."
+    ],
+    "tags": [
+      "AI for drug discovery",
+      "Robotics",
+      "Antibody design",
+      "Scientific ML"
+    ],
+    "links": [
+      [
+        "LabGenius",
+        "https://labgeniustx.com/"
+      ]
+    ]
+  },
+  {
+    "id": "odyssey",
+    "period": "After Rahko acquisition",
+    "company": "Odyssey Therapeutics",
+    "title": "VP of AI · NASDAQ: ODTX",
+    "strapline": "AI-guided drug discovery and candidate selection.",
+    "company_text": "Odyssey Therapeutics develops medicines in oncology and inflammatory disease, supported by integrated discovery capabilities.",
+    "mandate": "Lead machine-learning experts and software engineers while supporting drug-discovery strategy across programmes with computational insight into molecular generation, property prediction and candidate prioritisation.",
+    "impact": [
+      "Integrated the Rahko team and technology after the acquisition.",
+      "Developed computational capabilities for generative molecular design, property prediction and candidate prioritisation.",
+      "Partnered with project teams across the discovery portfolio, using ML and AI insight to support decisions that advanced candidates into preclinical development.",
+      "Supported company fundraising during this operating role; Odyssey has since raised more than $1B across disclosed financings and its 2026 IPO and concurrent private placement.",
+      "Odyssey went public on the Nasdaq Capital Market in May 2026 (ticker: ODTX)."
+    ],
+    "tags": [
+      "Drug discovery",
+      "AI and ML",
+      "Molecular design",
+      "Drug-discovery strategy",
+      "Nasdaq · ODTX"
+    ],
+    "links": [
+      [
+        "Odyssey Therapeutics",
+        "https://odysseytx.com/"
+      ]
+    ]
+  },
+  {
+    "id": "rahko",
+    "period": "2018–2021",
+    "company": "Rahko",
+    "title": "Co-founder & CEO",
+    "strapline": "Machine learning for small, expensive scientific datasets.",
+    "company_text": "Rahko developed machine-learning software for scientific domains, including generative molecular design and small-molecule property prediction.",
+    "mandate": "Build the company from inception through fundraising, commercial development, pharmaceutical and biotechnology partnerships, and acquisition.",
+    "impact": [
+      "Built products around generative AI and learning from limited datasets.",
+      "Led commercial conversations with pharmaceutical and biotechnology companies, delivering six- and seven-figure partnerships and contracts around molecular design and prediction.",
+      "Raised venture backing from Balderton Capital and led the company through its 2021 acquisition by Odyssey Therapeutics."
+    ],
+    "tags": [
+      "Company building",
+      "Scientific ML",
+      "Enterprise partnerships",
+      "Acquisition"
+    ],
+    "links": []
+  },
+  {
+    "id": "ucl",
+    "period": "2017–present",
+    "company": "University College London",
+    "title": "PhD · Google PhD Fellow · Honorary Research Fellow",
+    "strapline": "Machine learning, learning theory and quantum computation.",
+    "company_text": "Research in computer science spanning machine learning, statistical learning theory, optimisation, quantum computing, quantum machine learning and machine learning for quantum systems.",
+    "mandate": "Study learning systems and computation from first principles: how models generalise, which data and access assumptions matter, where quantum computation can create meaningful advantages, and how machine learning can help us understand and use quantum systems.",
+    "impact": [
+      "Published work across machine learning, statistical learning, dense linear systems, Hamiltonian simulation and parametrised quantum circuits.",
+      "Examined quantum machine learning in both directions, AI for quantum and quantum AI, through learning theory, optimisation and practical input assumptions.",
+      "Continues an academic affiliation as an Honorary Research Fellow in Computer Science.",
+      "Actively co-supervises Master’s and PhD students at the Technical University of Munich (TUM)."
+    ],
+    "tags": [
+      "Machine learning",
+      "Statistical learning theory",
+      "Quantum computing",
+      "Quantum machine learning"
+    ],
+    "links": [
+      [
+        "Google Scholar",
+        "https://scholar.google.com/citations?hl=en&user=OAwZ1y4AAAAJ"
+      ],
+      [
+        "UCL profile",
+        "https://profiles.ucl.ac.uk/64615-leonard-wossnig/publications"
+      ]
+    ]
+  },
+  {
+    "id": "early-research",
+    "period": "2014–2018",
+    "company": "Earlier research & teaching",
+    "title": "ETH Zürich · Oxford · Microsoft Research · IBM Research",
+    "strapline": "Foundations in quantum computation, numerical linear algebra and machine learning.",
+    "company_text": "Research appointments, internships and teaching across ETH Zürich, the University of Oxford, University College London, Microsoft Research, IBM Research and Institut Henri Poincaré.",
+    "mandate": "Develop and test algorithms at the interface of quantum computation, numerical linear algebra, optimisation and machine learning, while building the research and teaching foundations that preceded company building.",
+    "impact": [
+      "Research Associate at ETH Zürich (2014–2017) and Researcher at the University of Oxford (2016–2017), working across quantum computation, numerical linear algebra and machine learning.",
+      "Research Intern at Microsoft Research and IBM Research, collaborating on quantum algorithms and quantum machine learning.",
+      "Visiting Researcher at Institut Henri Poincaré (2018), and Teaching Assistant at UCL across deep learning, statistical learning theory, programming and mathematical methods for machine learning."
+    ],
+    "tags": [
+      "Quantum algorithms",
+      "Numerical linear algebra",
+      "Machine learning",
+      "Research and teaching"
+    ],
+    "links": [
+      [
+        "Research archive",
+        "https://sites.google.com/view/leonardwossnig/research"
+      ],
+      [
+        "Google Scholar",
+        "https://scholar.google.com/citations?hl=en&user=OAwZ1y4AAAAJ"
+      ]
+    ]
+  },
+  {
+    "id": "advisory",
+    "period": "Alongside operating roles",
+    "company": "Advisory, investing & scientific community",
+    "title": "Scientific Advisor · Venture Network Partner · Fellow",
+    "strapline": "Applied AI, science and company-building judgement for founders and teams.",
+    "company_text": "Scientific Advisor to Shift Bioscience, Venture Network Partner at 2048 Ventures and Fellow of the Royal Society of Biology, alongside selective support for founders and leadership teams.",
+    "mandate": "Bring operating, technical and commercial perspective to applied-AI and science-led companies: identifying the real constraint, distinguishing product evidence from demo quality, and building systems that can scale.",
+    "impact": [
+      "Scientific Advisor, Shift Bioscience (2023–present).",
+      "Venture Network Partner, 2048 Ventures (2024–present).",
+      "Fellow, Royal Society of Biology (2024–present), alongside selective advisory work on AI, technology strategy and company building."
+    ],
+    "tags": [
+      "Advisory",
+      "Investing",
+      "AI for science",
+      "Company building",
+      "Technology strategy",
+      "Leadership"
+    ],
+    "links": [
+      [
+        "Connect on LinkedIn",
+        "https://www.linkedin.com/in/leonard-wossnig/"
+      ]
+    ]
+  }
+]

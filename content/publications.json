@@ -1,0 +1,156 @@
+[
+  {
+    "id": "post-automation",
+    "year": 2026,
+    "title": "Simulating a Post-Automation Economy",
+    "theme": "AI economics",
+    "venue": "arXiv",
+    "authors": "Leonard Wossnig",
+    "summary": "An agent-based model that separates reproducible automation capital from mobile AI rents, then tests which fiscal instruments can reach the durable surplus.",
+    "url": "https://arxiv.org/abs/2606.20649",
+    "featured": true
+  },
+  {
+    "id": "antibody-best-practices",
+    "year": 2023,
+    "title": "Best practices for machine learning in antibody discovery and development",
+    "theme": "Scientific machine learning",
+    "venue": "arXiv",
+    "authors": "Leonard Wossnig, Norbert Furtmann, Andrew Buchanan, Sandeep Kumar, Victor Greiff",
+    "summary": "A practical framework for data, evaluation and reproducibility in machine-learning-guided antibody discovery.",
+    "url": "https://arxiv.org/abs/2312.08470",
+    "featured": true
+  },
+  {
+    "id": "thesis",
+    "year": 2021,
+    "title": "Quantum Machine Learning for Classical Data",
+    "theme": "Thesis",
+    "venue": "UCL doctoral thesis",
+    "authors": "Leonard Wossnig",
+    "summary": "A study of the promises and limitations of quantum speedups for supervised learning on classical data, including the role of input assumptions and quantum-inspired classical methods.",
+    "url": "https://arxiv.org/abs/2105.03684",
+    "featured": true
+  },
+  {
+    "id": "statistical-limits",
+    "year": 2020,
+    "title": "Statistical Limits of Supervised Quantum Learning",
+    "theme": "Statistical learning theory",
+    "venue": "Physical Review A",
+    "authors": "Carlo Ciliberto, Andrea Rocchetto, Alessandro Rudi, Leonard Wossnig",
+    "summary": "Uses sample-complexity bounds to show that, without additional problem assumptions, supervised quantum learning with statistical guarantees cannot achieve polylogarithmic runtime in the input dimension and can offer at most polynomial speedups over efficient classical methods.",
+    "url": "https://arxiv.org/abs/2001.10477",
+    "featured": true
+  },
+  {
+    "id": "nystrom-hamiltonian",
+    "year": 2020,
+    "title": "Approximating Hamiltonian dynamics with the Nyström method",
+    "theme": "Randomized linear algebra",
+    "venue": "Quantum",
+    "authors": "Alessandro Rudi, Leonard Wossnig, Carlo Ciliberto, Andrea Rocchetto, Massimiliano Pontil, Simone Severini",
+    "summary": "Uses subsampling and a Nyström low-rank approximation to build a randomized classical algorithm for Hermitian matrix exponentials, identifying strong sampling and structural assumptions under which selected Hamiltonian dynamics can be simulated efficiently.",
+    "url": "https://arxiv.org/abs/1804.02484",
+    "featured": true
+  },
+  {
+    "id": "noisy-qnn",
+    "year": 2019,
+    "title": "Quantum State Discrimination Using Noisy Quantum Neural Networks",
+    "theme": "Quantum machine learning",
+    "venue": "Physical Review Research",
+    "authors": "Andrew Patterson, Hongxiang Chen, Leonard Wossnig, Simone Severini, Dan Browne, Ivan Rungger",
+    "summary": "Tests whether low-depth quantum neural networks remain useful for state discrimination under realistic device noise.",
+    "url": "https://arxiv.org/abs/1911.00352",
+    "featured": false
+  },
+  {
+    "id": "cost-embedding",
+    "year": 2019,
+    "title": "Cost function embedding and dataset encoding for machine learning with parameterized quantum circuits",
+    "theme": "Quantum machine learning",
+    "venue": "arXiv",
+    "authors": "Shuxiang Cao, Leonard Wossnig, Brian Vlastakis, Peter Leek, Edward Grant",
+    "summary": "Shows how a machine-learning objective and its gradient can be encoded inside a parameterised quantum circuit rather than reconstructed only classically.",
+    "url": "https://arxiv.org/abs/1910.03902",
+    "featured": false
+  },
+  {
+    "id": "qbm",
+    "year": 2019,
+    "title": "Generative training of quantum Boltzmann machines with hidden units",
+    "theme": "Quantum machine learning",
+    "venue": "arXiv",
+    "authors": "Nathan Wiebe, Leonard Wossnig",
+    "summary": "Develops methods for fully quantum generative training of quantum Boltzmann machines with visible and hidden units.",
+    "url": "https://arxiv.org/abs/1905.09902",
+    "featured": false
+  },
+  {
+    "id": "barren-plateaus",
+    "year": 2019,
+    "title": "An initialization strategy for addressing barren plateaus in parametrized quantum circuits",
+    "theme": "Quantum machine learning",
+    "venue": "Quantum",
+    "authors": "Edward Grant, Leonard Wossnig, Mateusz Ostaszewski, Marcello Benedetti",
+    "summary": "Introduces a structured initialisation strategy that keeps early optimisation steps shallow enough to avoid vanishing gradients.",
+    "url": "https://arxiv.org/abs/1903.05076",
+    "featured": true
+  },
+  {
+    "id": "universal-qnn",
+    "year": 2018,
+    "title": "Universal discriminative quantum neural networks",
+    "theme": "Quantum machine learning",
+    "venue": "arXiv",
+    "authors": "Hongxiang Chen, Leonard Wossnig, Simone Severini, Hartmut Neven, Masoud Mohseni",
+    "summary": "Trains shallow universal quantum circuits to discriminate classes of non-orthogonal quantum states and generalise to unseen inputs.",
+    "url": "https://arxiv.org/abs/1805.08654",
+    "featured": false
+  },
+  {
+    "id": "non-sparse-hamiltonians",
+    "year": 2018,
+    "title": "A quantum algorithm for simulating non-sparse Hamiltonians",
+    "theme": "Quantum algorithms",
+    "venue": "Physical Review Letters",
+    "authors": "Chunhao Wang, Leonard Wossnig",
+    "summary": "Provides a quantum algorithm for simulating Hamiltonians that are not necessarily sparse under a structured data-access model.",
+    "url": "https://arxiv.org/abs/1803.08273",
+    "featured": false
+  },
+  {
+    "id": "dense-linear-systems",
+    "year": 2018,
+    "title": "A quantum linear system algorithm for dense matrices",
+    "theme": "Quantum algorithms",
+    "venue": "Physical Review Letters",
+    "authors": "Leonard Wossnig, Zhikuan Zhao, Anupam Prakash",
+    "summary": "Develops a sparsity-independent quantum linear-systems method with improved scaling for dense matrices under a quantum-memory access model.",
+    "url": "https://arxiv.org/abs/1704.06174",
+    "featured": false
+  },
+  {
+    "id": "truncated-newton",
+    "year": 2017,
+    "title": "Quantum-classical truncated Newton method for high-dimensional energy landscapes",
+    "theme": "Quantum algorithms",
+    "venue": "arXiv",
+    "authors": "Leonard Wossnig, Sebastian Tschiatschek, Stefan Zohren",
+    "summary": "Combines quantum subroutines with a saddle-free Newton method for optimisation in high-dimensional non-convex landscapes.",
+    "url": "https://arxiv.org/abs/1710.07063",
+    "featured": false
+  },
+  {
+    "id": "qml-classical-perspective",
+    "year": 2018,
+    "title": "Quantum machine learning: a classical perspective",
+    "theme": "Quantum machine learning",
+    "venue": "Proceedings of the Royal Society A",
+    "authors": "Carlo Ciliberto, Mark Herbster, Alessandro D. Ialongo, Massimiliano Pontil, Andrea Rocchetto, Simone Severini, Leonard Wossnig",
+    "summary": "A review that emphasises practical input assumptions, classical baselines and the conditions under which quantum resources may help learning.",
+    "url": "https://arxiv.org/abs/1707.08561",
+    "featured": false
+  }
+]

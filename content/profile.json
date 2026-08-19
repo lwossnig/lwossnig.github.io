@@ -1,0 +1,21 @@
+{
+  "name": "Leonard Wossnig",
+  "short_name": "Leo Wossnig",
+  "headline": "Applying AI to important problems, from science to procurement.",
+  "intro": "I build learning systems: AI that improves through evidence, products that compound knowledge and organisations designed to learn. My work spans AI for scientific research and applied systems such as AI agents for tenders.",
+  "bio": [
+    "Leonard Wossnig trained as a physicist and computer scientist at University College London, ETH Zurich and the University of Oxford. He is a serial entrepreneur and researcher whose career spans commercial and technical leadership. As a founder and CXO, he has contributed to fundraising totalling more than $800 million across multiple companies, shaped company strategy across AI, biotechnology, drug discovery and procurement, and led commercial conversations resulting in six- and seven-figure B2B partnerships and contracts. In technical leadership roles, he has built multidisciplinary products and organisations at the intersection of AI, software and robotics.",
+    "He is Co-founder and CTO of Forgent AI, where his mandate spans company and commercial strategy, product and technical direction, agent architecture, evaluation, self-improvement and building an AI-native product and organisation for procurement. He is also an Honorary Research Fellow in Computer Science at University College London, and works selectively as an advisor, board member and angel investor.",
+    "Previously, Leonard was Chief Technology Officer at LabGenius and VP of AI at Odyssey Therapeutics, applying machine learning and robotics to drug discovery and supporting programmes that advanced candidate medicines toward preclinical development. Before that, he co-founded and led Rahko as CEO, building pharmaceutical and biotechnology partnerships, including six- and seven-figure deals, before its acquisition by Odyssey in 2021.",
+    "Leonard completed a PhD in Computer Science at UCL and was a Google PhD Fellow. His research spans machine learning, statistical learning theory, quantum computing and quantum machine learning. Across those roles, the recurring problem has been the same: build systems that learn and improve. That means connecting technical capability to evidence, feedback loops, organisational design and durable and compounding product value."
+  ],
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/leonard-wossnig/",
+    "scholar": "https://scholar.google.com/citations?hl=en&user=OAwZ1y4AAAAJ",
+    "ucl": "https://profiles.ucl.ac.uk/64615-leonard-wossnig/publications",
+    "medium": "https://medium.com/@leowossnig",
+    "forgent_medium": "https://forgent.medium.com/",
+    "github": "https://github.com/lwossnig",
+    "forgent": "https://www.forgent.ai/company/about"
+  }
+}

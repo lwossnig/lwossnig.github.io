@@ -1,2 +1,59 @@
-# lwossnig.github.io
-Leonard Wossnig’s personal website, writing, research, work, and interests.
+# Leonard Wossnig — personal website
+
+A dependency-free static personal website. It can be served from any ordinary static host.
+
+## Run locally
+
+```bash
+npm run build
+npm run validate
+npm run serve
+```
+
+Open `http://localhost:8080`.
+
+## Edit content
+
+The content is separated from presentation:
+
+```text
+content/profile.json
+content/roles.json
+content/publications.json
+content/interests.json
+content/writing.json
+```
+
+After an edit, rebuild, validate and stage the site:
+
+```bash
+npm run build
+npm run validate
+npm run stage
+```
+
+The upload-ready static files will be in `_site/`. Do not hand-edit generated HTML unless the same change is also made in the relevant content file or `scripts/build.py`.
+
+## Use a custom domain
+
+Update `SITE_URL` near the top of `scripts/build.py` before rebuilding. This ensures canonical URLs, the sitemap, RSS, metadata and social-preview links use the correct public domain.
+
+## Optional GitHub Pages workflow
+
+The included `.github/workflows/pages.yml` builds and deploys `_site/` on pushes to the `main` branch. Configure GitHub Pages to use **GitHub Actions** as its source. If you use another hosting provider, deploy the contents of `_site/` instead.
+
+## Writing refresh
+
+To discover newly published public Medium posts:
+
+```bash
+npm run refresh-writing
+npm run build
+npm run validate
+```
+
+The optional weekly GitHub workflow can perform this refresh automatically.
+
+## Privacy and performance
+
+The site contains no analytics, cookies, backend or framework runtime. The animation pauses for hidden tabs, respects reduced-motion preferences and caps its frame rate.

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 1440 720" role="img" aria-labelledby="title description">
+  <title id="title">Three new logo directions for Leonard Wossnig</title>
+  <desc id="description">Fixed Point Trace, Versioned Ligature and Learning Basin logo studies on a dark background.</desc>
+  <defs>
+    <linearGradient id="signal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#98e9ff"/>
+      <stop offset="1" stop-color="#a9ffc6"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx="32%" cy="26%" r="72%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.28" stop-color="#d8fff0"/>
+      <stop offset="0.68" stop-color="#7dc5b2"/>
+      <stop offset="1" stop-color="#203e38"/>
+    </radialGradient>
+    <filter id="soft-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .panel { fill: #0a0f0d; stroke: #20302a; }
+      .kicker { fill: #82d7a1; font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 2px; }
+      .name { fill: #f1f5f2; font: 600 25px Inter, Arial, sans-serif; letter-spacing: -0.5px; }
+      .copy { fill: #84918b; font: 400 14px Inter, Arial, sans-serif; }
+      .hairline { fill: none; stroke: url(#signal); stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="720" fill="#070a09"/>
+  <text x="64" y="62" fill="#f1f5f2" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="600">A less literal identity for learning and self-improvement</text>
+  <text x="64" y="91" fill="#78847e" font-family="Inter, Arial, sans-serif" font-size="14">Three structural ideas. None has been applied to the website.</text>
+
+  <g>
+    <rect class="panel" x="48" y="126" width="416" height="532" rx="24"/>
+    <text class="kicker" x="78" y="170">01 · FEEDBACK</text>
+    <path d="M178 337 C163 269 207 218 274 219 C345 220 385 277 369 339 C352 404 278 431 224 396 C177 365 181 298 228 268 C271 240 325 258 343 299 C362 342 329 383 289 384 C252 385 224 358 229 326 C233 298 258 282 283 286 C306 290 318 309 312 329" class="hairline" stroke-width="3.2" opacity="0.92"/>
+    <path d="M178 337 C163 269 207 218 274 219 C345 220 385 277 369 339" class="hairline" stroke-width="10" opacity="0.08" filter="url(#soft-glow)"/>
+    <circle cx="312" cy="329" r="8" fill="url(#pearl)" filter="url(#soft-glow)"/>
+    <text class="name" x="78" y="500">Fixed Point Trace</text>
+    <text class="copy" x="78" y="531">One trajectory repeatedly evaluates itself,</text>
+    <text class="copy" x="78" y="553">changes course and converges on a stable point.</text>
+    <text class="copy" x="78" y="593" fill="#a5b1ab">Distinctive in motion · strong favicon silhouette</text>
+  </g>
+
+  <g>
+    <rect class="panel" x="512" y="126" width="416" height="532" rx="24"/>
+    <text class="kicker" x="542" y="170">02 · REVISION</text>
+    <path d="M639 233 L639 390 L682 390 L716 326 L750 390 L806 250" class="hairline" stroke-width="2" opacity="0.13" transform="translate(-12 -7)"/>
+    <path d="M639 233 L639 390 L682 390 L716 326 L750 390 L806 250" class="hairline" stroke-width="2.4" opacity="0.28" transform="translate(-6 -3)"/>
+    <path d="M639 233 L639 390 L682 390 L716 326 L750 390 L806 250" class="hairline" stroke-width="7"/>
+    <path d="M639 233 L639 390 L682 390 L716 326 L750 390 L806 250" class="hairline" stroke-width="18" opacity="0.08" filter="url(#soft-glow)"/>
+    <circle cx="806" cy="250" r="7" fill="url(#pearl)"/>
+    <text class="name" x="542" y="500">Versioned Ligature</text>
+    <text class="copy" x="542" y="531">A single LW stroke carries visible traces of its</text>
+    <text class="copy" x="542" y="553">earlier versions as it resolves into one mark.</text>
+    <text class="copy" x="542" y="593" fill="#a5b1ab">Most personal · strongest permanent identity</text>
+  </g>
+
+  <g>
+    <rect class="panel" x="976" y="126" width="416" height="532" rx="24"/>
+    <text class="kicker" x="1006" y="170">03 · LANDSCAPE</text>
+    <path d="M1069 315 C1061 254 1114 211 1180 219 C1244 226 1289 278 1274 337 C1260 395 1198 425 1138 407 C1084 391 1051 349 1069 315 Z" class="hairline" stroke-width="2.2" opacity="0.36" stroke-dasharray="265 20"/>
+    <path d="M1101 320 C1091 277 1128 246 1174 249 C1222 252 1254 287 1244 330 C1234 373 1191 393 1150 381 C1111 370 1089 342 1101 320 Z" class="hairline" stroke-width="2.5" opacity="0.58" stroke-dasharray="194 16"/>
+    <path d="M1133 320 C1128 295 1149 276 1176 278 C1204 280 1222 299 1217 325 C1212 349 1189 361 1165 354 C1142 348 1127 334 1133 320 Z" class="hairline" stroke-width="3" opacity="0.9" stroke-dasharray="112 13"/>
+    <path d="M1265 265 L1180 319" class="hairline" stroke-width="1.4" opacity="0.42"/>
+    <circle cx="1180" cy="319" r="9" fill="url(#pearl)" filter="url(#soft-glow)"/>
+    <text class="name" x="1006" y="500">Learning Basin</text>
+    <text class="copy" x="1006" y="531">An irregular performance landscape, an evaluation</text>
+    <text class="copy" x="1006" y="553">cut and the pearl that finds a better basin.</text>
+    <text class="copy" x="1006" y="593" fill="#a5b1ab">Most conceptual · richest recursive animation</text>
+  </g>
+</svg>
