@@ -1,5 +1,19 @@
 [
   {
+    "id": "coverage-gap",
+    "title": "The Coverage Gap",
+    "date": "2026-09-20",
+    "source": "personal",
+    "topics": [
+      "Product management",
+      "Evals",
+      "AI-native organisations"
+    ],
+    "summary": "AI collapsed the cost of building, but deciding what “good” means did not. The case for more PM and design capacity, domain experts who own ground truth, and eval coverage chosen as a commercial decision aligned with go-to-market.",
+    "url": "https://medium.com/@leowossnig/the-coverage-gap-555c7eb19a93",
+    "featured": true
+  },
+  {
     "id": "recursive-self-improvement-2026",
     "title": "Recursive Self-Improvement, Model Advances and Implications for AI Products in 2026",
     "date": "2026-07-16",

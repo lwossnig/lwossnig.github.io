@@ -59,6 +59,7 @@
       "What evidence turns a promising capability into a dependable product?"
     ],
     "writing_ids": [
+      "coverage-gap",
       "llm-extraction-mvp",
       "autonomous-agents-procurement",
       "open-innovation-dd"
@@ -141,6 +142,7 @@
       "How should multi-human, multi-agent systems share context, responsibility, authority and credit?"
     ],
     "writing_ids": [
+      "coverage-gap",
       "ai-enabled-teams",
       "autonomous-agents-procurement",
       "recursive-self-improvement-2026"
@@ -192,6 +194,7 @@
       "What structure lets a small team move quickly without accumulating organisational or comprehension debt?"
     ],
     "writing_ids": [
+      "coverage-gap",
       "ai-enabled-teams",
       "autonomous-agents-procurement",
       "defensibility-ai"
