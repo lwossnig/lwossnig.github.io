@@ -59,6 +59,9 @@
       "What evidence turns a promising capability into a dependable product?"
     ],
     "writing_ids": [
+      "what-ai-misses",
+      "no-best-model",
+      "dont-trust-untested",
       "coverage-gap",
       "llm-extraction-mvp",
       "autonomous-agents-procurement",
@@ -86,6 +89,7 @@
       "How do compounding product advantages translate into durable customer and company value?"
     ],
     "writing_ids": [
+      "no-best-model",
       "recursive-self-improvement-2026",
       "defensibility-ai",
       "llm-extraction-mvp"

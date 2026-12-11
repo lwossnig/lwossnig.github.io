@@ -1,5 +1,33 @@
 [
   {
+    "id": "no-best-model",
+    "title": "There Is No Best Model, Only a Best Platform",
+    "date": "2026-11-09",
+    "source": "personal",
+    "topics": [
+      "Evals",
+      "AI products",
+      "LLMs"
+    ],
+    "summary": "Top models score alike on public leaderboards but differ in price, speed and how they fail. Evidence from leaderboards, eleven months of model changes in our product and a study of 58 tenders: the combination of models, prompt and harness, proven with your own evals, matters more than the choice of model.",
+    "url": "https://www.linkedin.com/pulse/best-model-only-platform-leonard-wossnig-d8mte/",
+    "featured": false
+  },
+  {
+    "id": "what-ai-misses",
+    "title": "What AI Misses: 1,500 Model Runs on 58 Real Tenders",
+    "date": "2026-10-26",
+    "source": "personal",
+    "topics": [
+      "Evals",
+      "Procurement",
+      "Applied AI"
+    ],
+    "summary": "Which models, prompts and combinations find every document a bidder must submit. A test on 58 real EU tenders with answer keys, AI judges and a pass bar set in advance, and why the number that matters is how many tenders still have a miss, not the average.",
+    "url": "https://www.linkedin.com/pulse/what-ai-misses-1500-model-runs-58-real-tenders-leonard-wossnig-9rbce/",
+    "featured": false
+  },
+  {
     "id": "coverage-gap",
     "title": "The Coverage Gap",
     "date": "2026-09-20",
@@ -82,6 +110,20 @@
     "summary": "Operating principles for teams rebuilding engineering, product and design workflows around increasingly autonomous systems.",
     "url": "https://forgent.medium.com/building-ai-enabled-engineering-product-design-teams-in-2026-8587e568c0cf",
     "featured": true
+  },
+  {
+    "id": "dont-trust-untested",
+    "title": "Don't Trust What You Haven't Tested Yourself",
+    "date": "2026-03-03",
+    "source": "forgent",
+    "topics": [
+      "Evals",
+      "AI agents",
+      "Procurement"
+    ],
+    "summary": "An interview on trust, benchmarks and reliable AI agents in public procurement: why published benchmarks overfit, and why a system that bids for contracts needs its own tests on real tender data.",
+    "url": "https://www.forgent.ai/resources/blog/don-t-trust-what-you-haven-t-tested-yourself",
+    "featured": false
   },
   {
     "id": "llm-extraction-mvp",
