@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import re
 import html
 import json
 from datetime import date, datetime
@@ -212,13 +213,22 @@ def section_heading(title: str, note: str = "") -> str:
     return f'<div class="section-heading reveal"><div><h2>{e(title)}</h2></div>{f"<p>{e(note)}</p>" if note else ""}</div>'
 
 
+def read_on(url: str) -> str:
+    host = re.sub(r"^https?://(www\.)?", "", url).split("/")[0]
+    if host.endswith("linkedin.com"):
+        return "Read on LinkedIn"
+    if host.endswith("medium.com"):
+        return "Read on Medium"
+    return f"Read on {host}"
+
+
 def essay_card(item: dict, h: str = "h3") -> str:
     return dedent(f"""
       <a class="essay-card reveal" href="{e(item['url'])}" target="_blank" rel="noreferrer">
         <span class="essay-meta">{e('Personal' if item['source']=='personal' else 'Forgent AI')} · {e(display_date(item['date']))}</span>
         <{h}>{e(item['title'])}</{h}>
         <p>{e(item['summary'])}</p>
-        <span class="card-link"><span>Read on Medium</span><span>↗</span></span>
+        <span class="card-link"><span>{e(read_on(item['url']))}</span><span>↗</span></span>
       </a>
     """).strip()
 
@@ -326,7 +336,7 @@ def writing_body() -> str:
       <a class="archive-item" data-writing-item data-source="{e(item['source'])}" data-topics="{e('|'.join(t.lower() for t in item['topics']))}" data-title="{e(item['title'])}" data-summary="{e(item['summary'])}" data-date="{e(item['date'])}" href="{e(item['url'])}" target="_blank" rel="noreferrer"><span class="archive-date">{e(display_date(item['date']))}</span><div class="archive-title"><h2>{e(item['title'])}</h2><span>{e('Personal' if item['source']=='personal' else 'Forgent AI')} · {' · '.join(e(t) for t in item['topics'][:2])}</span></div><p>{e(item['summary'])}</p><span class="arrow">↗</span></a>
     """) for item in sorted(writing, key=lambda x: x['date'], reverse=True))
     return dedent(f"""
-      <section class="shell page-hero no-visual"><div class="reveal"><p class="breadcrumb"><a href="/">Home</a> / Writing</p><h1>Find an essay by question, topic or source.</h1><p class="lede">Notes on AI, science, organisations and economics from my personal Medium account and Forgent AI.</p></div></section>
+      <section class="shell page-hero no-visual"><div class="reveal"><p class="breadcrumb"><a href="/">Home</a> / Writing</p><h1>Find an essay by question, topic or source.</h1><p class="lede">Notes on AI, science, organisations and economics, published on Medium, LinkedIn and the Forgent AI blog.</p></div></section>
       <section class="section flush-top"><div class="shell">
         <div class="writing-controls" aria-label="Writing filters">
           <label class="search-field"><span class="visually-hidden">Search writing</span><input type="search" data-writing-search placeholder="Search titles, summaries and topics…"></label>
@@ -338,7 +348,7 @@ def writing_body() -> str:
         <p class="results-line" data-writing-count aria-live="polite"></p>
         <div class="archive-list" data-writing-list>{items}</div><div class="empty-state" data-writing-empty hidden>No essays match the current filters.</div>
       </div></section>
-      <section class="section"><div class="shell">{section_heading('Follow the publications directly.','Medium remains the canonical location for the full text and future posts.')}<div class="source-grid"><a class="source-card reveal" href="{e(profile['links']['medium'])}" target="_blank" rel="noreferrer"><p class="meta-label">Personal</p><h3>Leo Wossnig on Medium</h3><p>Writing on scientific ML, drug discovery, economic ownership and related questions.</p><span class="card-link"><span>Open publication</span><span>↗</span></span></a><a class="source-card reveal" href="{e(profile['links']['forgent_medium'])}" target="_blank" rel="noreferrer"><p class="meta-label">Forgent AI</p><h3>Forgent AI on Medium</h3><p>Applied lessons on agents, reliable AI products and AI-native engineering organisations.</p><span class="card-link"><span>Open publication</span><span>↗</span></span></a></div></div></section>
+      <section class="section"><div class="shell">{section_heading('Follow the publications directly.','Each entry links to the full text on Medium, LinkedIn or forgent.ai.')}<div class="source-grid"><a class="source-card reveal" href="{e(profile['links']['medium'])}" target="_blank" rel="noreferrer"><p class="meta-label">Personal</p><h3>Leo Wossnig on Medium</h3><p>Writing on scientific ML, drug discovery, economic ownership and related questions.</p><span class="card-link"><span>Open publication</span><span>↗</span></span></a><a class="source-card reveal" href="{e(profile['links']['forgent_medium'])}" target="_blank" rel="noreferrer"><p class="meta-label">Forgent AI</p><h3>Forgent AI on Medium</h3><p>Applied lessons on agents, reliable AI products and AI-native engineering organisations.</p><span class="card-link"><span>Open publication</span><span>↗</span></span></a></div></div></section>
     """)
 
 
