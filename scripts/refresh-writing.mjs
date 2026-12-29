@@ -6,7 +6,8 @@ import path from 'node:path';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const target = path.join(root, 'content', 'writing.json');
 const existing = JSON.parse(await readFile(target, 'utf8'));
-const byUrl = new Map(existing.map((item) => [item.url.replace(/\?.*$/, ''), item]));
+// Essays hosted on this site keep the link to their first publication in "original".
+const byUrl = new Map(existing.map((item) => [(item.original?.url ?? item.url).replace(/\?.*$/, ''), item]));
 
 const feeds = [
   { url: 'https://medium.com/feed/@leowossnig', source: 'personal' },

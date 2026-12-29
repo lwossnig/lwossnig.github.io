@@ -118,7 +118,9 @@
     "writing_ids": [
       "alphafold3",
       "open-innovation-dd",
-      "ai-dd-success"
+      "ai-dd-success",
+      "five-vs-drug-discovery-data",
+      "generative-design-dd"
     ],
     "publication_ids": [
       "antibody-best-practices",
