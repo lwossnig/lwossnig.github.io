@@ -24,7 +24,7 @@ content/interests.json
 content/writing.json
 ```
 
-To host an essay on this site, save its HTML body in `content/posts/` and add an entry to `content/writing.json` with `"url": "/writing/<slug>/"`, `"post": "<file>.html"` and, optionally, an `"image"` for link previews.
+To host an essay on this site, save its HTML body in `content/posts/` and add an entry to `content/writing.json` with `"url": "/writing/<slug>/"`, `"post": "<file>.html"` and, optionally, an `"image"` for link previews. If the essay first appeared elsewhere, add `"original": {"name": "Medium", "url": "…"}`; the page then shows "Originally published" with the link. Pictures go in `assets/img/writing/<slug>/`: the class `tone-grey` shows them in grey, `tone-line` also inverts charts and tables on a white background in the dark theme.
 
 After an edit, rebuild, validate and stage the site:
 

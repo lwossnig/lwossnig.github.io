@@ -1,0 +1,143 @@
+<!doctype html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="An interview on trust, benchmarks and reliable AI agents in public procurement: why published benchmarks overfit, and why a system that bids for contracts needs its own tests on real tender data.">
+        <meta name="theme-color" content="#f8f7f5">
+        <meta name="color-scheme" content="light dark">
+        <title>Don&#x27;t Trust What You Haven&#x27;t Tested Yourself | Leonard Wossnig</title>
+        <link rel="canonical" href="https://lwossnig.github.io/writing/dont-trust-what-you-havent-tested/">
+        <link rel="icon" href="/assets/img/favicon.svg?v=recursive-1" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+        <link rel="manifest" href="/site.webmanifest">
+        <link rel="alternate" type="application/rss+xml" title="Leonard Wossnig: Writing" href="/rss.xml">
+        <meta property="og:type" content="article">
+        <meta property="og:title" content="Don&#x27;t Trust What You Haven&#x27;t Tested Yourself">
+        <meta property="og:description" content="An interview on trust, benchmarks and reliable AI agents in public procurement: why published benchmarks overfit, and why a system that bids for contracts needs its own tests on real tender data.">
+        <meta property="og:url" content="https://lwossnig.github.io/writing/dont-trust-what-you-havent-tested/">
+        <meta property="og:image" content="https://lwossnig.github.io/assets/img/og-card-mono.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Don&#x27;t Trust What You Haven&#x27;t Tested Yourself">
+        <meta name="twitter:description" content="An interview on trust, benchmarks and reliable AI agents in public procurement: why published benchmarks overfit, and why a system that bids for contracts needs its own tests on real tender data.">
+        <meta name="twitter:image" content="https://lwossnig.github.io/assets/img/og-card-mono.png">
+        <script>(()=>{const r=document.documentElement,q=new URLSearchParams(location.search),pv=['green','mono','blue'],tv=['light','dark'],gv=['editorial','mint','signal','interface','sage'],qp=q.get('palette'),qt=q.get('theme'),qg=q.get('tone'),p=pv.includes(qp)?qp:'mono',h=new Date().getHours();let t=tv.includes(qt)?qt:(h>=19||h<7?'dark':'light'),g=gv.includes(qg)?qg:'editorial';if(!tv.includes(qt))try{const s=sessionStorage.getItem('leonard-theme-override');if(tv.includes(s))t=s}catch(_){}if(!gv.includes(qg))try{const s=localStorage.getItem('leonard-green-tone');if(gv.includes(s))g=s}catch(_){}r.dataset.palette=p;r.dataset.theme=t;r.dataset.greenTone=g;r.style.colorScheme=t;window.__SITE_APPEARANCE__={palette:p,theme:t,greenTone:g,carryPalette:pv.includes(qp),carryTheme:tv.includes(qt),carryTone:gv.includes(qg)};const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=p==='mono'?(t==='dark'?'#0b0b0a':'#f8f7f5'):p==='blue'?(t==='dark'?'#0c1018':'#f8f8f6'):(t==='dark'?'#0d1016':'#fafaf9')})()</script>
+        <link rel="stylesheet" href="/assets/css/site.css">
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Leonard Wossnig","alternateName":"Leo Wossnig","url":"https://lwossnig.github.io","jobTitle":"Co-founder and Chief Technology Officer","affiliation":[{"@type":"Organization","name":"Forgent AI","url":"https://www.forgent.ai/company/about"},{"@type":"CollegeOrUniversity","name":"University College London","url":"https://profiles.ucl.ac.uk/64615-leonard-wossnig/publications"}],"sameAs":["https://www.linkedin.com/in/leonard-wossnig/","https://scholar.google.com/citations?hl=en&user=OAwZ1y4AAAAJ","https://profiles.ucl.ac.uk/64615-leonard-wossnig/publications","https://medium.com/@leowossnig","https://forgent.medium.com/","https://github.com/lwossnig","https://www.forgent.ai/company/about"],"knowsAbout":["Learning systems & recursive improvement","Applied AI","Compounding AI products","AI for science","AI-native teams & organisations","AI, economics, society & sovereignty","Teams & organisations that improve"]}</script>
+        <meta property="article:published_time" content="2026-03-03">
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Don't Trust What You Haven't Tested Yourself","description":"An interview on trust, benchmarks and reliable AI agents in public procurement: why published benchmarks overfit, and why a system that bids for contracts needs its own tests on real tender data.","datePublished":"2026-03-03","url":"https://lwossnig.github.io/writing/dont-trust-what-you-havent-tested/","mainEntityOfPage":"https://lwossnig.github.io/writing/dont-trust-what-you-havent-tested/","image":"https://lwossnig.github.io/assets/img/og-card-mono.png","inLanguage":"en-GB","keywords":["Evals","AI agents","Procurement"],"author":{"@type":"Person","name":"Leonard Wossnig","url":"https://lwossnig.github.io"},"sameAs":"https://www.forgent.ai/resources/blog/don-t-trust-what-you-haven-t-tested-yourself"}</script>
+        <script src="/assets/js/site.js" defer></script><script src="/assets/js/fractal.js" defer></script>
+      </head>
+      <body>
+        <a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header" data-site-header>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Leonard Wossnig home">
+      <span class="brand-text"><strong>Leonard Wossnig</strong></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary navigation"><a href="/about/">About</a><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/interests/">Interests</a></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme"><span data-theme-icon aria-hidden="true">◐</span></button>
+    <button class="quick-nav-button" type="button" data-command-open aria-label="Open quick navigation">Navigate <kbd>⌘K</kbd></button>
+    <a class="header-link" href="https://www.linkedin.com/in/leonard-wossnig/" target="_blank" rel="noreferrer">Connect ↗</a>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span class="menu-toggle-lines" aria-hidden="true"></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
+  <nav aria-label="Mobile navigation"><a href="/about/">About</a><a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/interests/">Interests</a></nav>
+  <div class="mobile-menu-footer">
+    <a href="https://www.linkedin.com/in/leonard-wossnig/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+    <a href="https://scholar.google.com/citations?hl=en&amp;user=OAwZ1y4AAAAJ" target="_blank" rel="noreferrer">Google Scholar ↗</a>
+    <a href="https://github.com/lwossnig" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </div>
+</div>
+        <div class="living-field" data-living-field data-particle-count="30000" data-adaptive-density>
+  <canvas aria-hidden="true"></canvas>
+  <div class="living-field-vignette" aria-hidden="true"></div>
+</div>
+<fieldset class="green-tone-picker" data-green-tone-picker>
+  <legend class="visually-hidden">Choose a green tone for the dark theme</legend>
+  <span class="green-tone-heading"><span>Green tone</span><strong data-green-tone-label aria-live="polite">Editorial lime</strong></span>
+  <div class="green-tone-options">
+    <button type="button" data-green-tone-option="editorial" style="--tone-swatch:#e5f8d2" aria-label="Use Editorial lime, #E5F8D2" aria-pressed="true" title="Editorial lime · #E5F8D2"><span aria-hidden="true"></span></button>
+    <button type="button" data-green-tone-option="mint" style="--tone-swatch:#3ecf8e" aria-label="Use Product mint, #3ECF8E" aria-pressed="false" title="Product mint · #3ECF8E"><span aria-hidden="true"></span></button>
+    <button type="button" data-green-tone-option="signal" style="--tone-swatch:#1ed760" aria-label="Use Signal green, #1ED760" aria-pressed="false" title="Signal green · #1ED760"><span aria-hidden="true"></span></button>
+    <button type="button" data-green-tone-option="interface" style="--tone-swatch:#3fb950" aria-label="Use Interface green, #3FB950" aria-pressed="false" title="Interface green · #3FB950"><span aria-hidden="true"></span></button>
+    <button type="button" data-green-tone-option="sage" style="--tone-swatch:#86b98e" aria-label="Use Mineral sage, #86B98E" aria-pressed="false" title="Mineral sage · #86B98E"><span aria-hidden="true"></span></button>
+  </div>
+</fieldset>
+<button class="living-field-status" type="button" data-field-toggle aria-pressed="false" aria-label="Pause the adaptive metal-pearl fractal field">
+  <span class="live-mark"><span data-field-count>Up to 30,000 metal pearls</span></span>
+  <span data-field-state>Sierpiński triangle · seed</span>
+  <span class="field-help">Hover a cluster to hold it</span>
+  <span class="field-action" data-field-action>Pause</span>
+</button>
+        <main id="main-content">
+      <article class="shell post">
+        <header class="post-header">
+          <p class="breadcrumb"><a href="/">Home</a> / <a href="/writing/">Writing</a></p>
+          <h1>Don&#x27;t Trust What You Haven&#x27;t Tested Yourself</h1>
+
+          <p class="post-meta">Leonard Wossnig · 3 min read</p>
+          <p class="post-meta post-origin">Originally published: <time datetime="2026-03-03">03 Mar 2026</time> on <a href="https://www.forgent.ai/resources/blog/don-t-trust-what-you-haven-t-tested-yourself" target="_blank" rel="noreferrer">the Forgent AI blog ↗</a></p>
+        </header>
+
+        <div class="post-body">
+<figure>
+<a class="post-figure-image tone-grey" href="/assets/img/writing/dont-trust-what-you-havent-tested/fg-trust-cover.webp"><img src="/assets/img/writing/dont-trust-what-you-havent-tested/fg-trust-cover.webp" width="1824" height="1100" loading="lazy" decoding="async" alt="Illustration of a robot and a business woman in conversation in front of an office window."></a>
+</figure>
+<p><em>A conversation with Leonard Wossnig from Forgent AI on Trust, Benchmarks, and Building Reliable AI Agents.</em> Interview by Felicitas von Rauch.</p>
+<p><strong>Leo, Forgent AI is building AI agents for public procurement — a field where mistakes can be costly. How do you think about trust when deploying AI in that environment?</strong></p>
+<p>Trust in AI agents isn't something you declare. It's something you earn through rigorous testing. In public procurement, a single missed requirement can get a company disqualified from a tender. That's not a UX issue, that's a business-critical failure. A €500.000 tender lost because AI made a mistake. So from day one, we asked ourselves: how do we actually know our system works? And the honest answer is: you have to build the infrastructure to prove it, over and over again.</p>
+<p><strong>In an </strong><a href="https://forgent.medium.com/beyond-the-hype-lessons-learned-from-building-an-llm-based-extraction-mvp-a969d4ac0fcf" target="_blank" rel="noreferrer"><strong>article</strong></a><strong> you published a while ago, you talk a lot about not trusting general benchmarks. That seems almost provocative. Why shouldn't people trust published benchmarks?</strong></p>
+<p>Benchmarks are not optimized for your specific, real-world problem. We went into our project expecting that state-of-the-art foundational models and AI-based document analysis would work out of the box. They didn't. For example, only 50-80% of the requirements were extracted from the tender documents with tools that scored brilliantly on public leaderboards. For us, that's simply not good enough for RFP response writing. The failure of general benchmarks is a phenomenon called “overfitting to evaluations”. And it's rampant. Our advice: run your own tests on your own data before you trust anything you read on LinkedIn or X.</p>
+<p><strong>You found that even human experts disagreed on what to extract. How do you build trust in an AI agent when the ground truth itself is fuzzy?</strong></p>
+<p>That was probably our biggest early lesson. We brought in domain experts to create our evaluation dataset and discovered they weren't even consistent with each other. Some would skip "obvious" requirements based on tacit knowledge. Others would add implicit assumptions. That means agents can easily fail since they lack the context — and you might not even notice. The fix was to step back and identify first what an ideal workflow would look like, that all experts could agree to. This enabled consistent outputs across our different expert users. Then we redesigned the task for the agent to match that: first, extract everything comprehensively; then, filter based on consistent, explicit criteria that our expert committee defined. Modularizing the problem also gave us much sharper control over where errors crept in and made each step individually testable.</p>
+<p><strong>What role does evaluation infrastructure play in building trustworthy agents?</strong></p>
+<p>It's everything. Early on we tracked experiments in notebooks and a standard tracing tool. We were essentially flying blind. We couldn't quickly spot patterns, non-technical team members couldn't participate, and iteration was painfully slow. The solution: We built a proper evaluation UI where both experts and technical users can kick off a run, inspect results visually, and compare metrics side by side. Our pace of learning accelerated dramatically. Trust in your agent starts with visibility. If you can't see what it's doing and where it fails, you can't fix it and you certainly can't stand behind it.</p>
+<p><strong>Models are changing so fast. How do you maintain trust in a system built on foundations that shift every few months?</strong></p>
+<p>You have to build for the future, not the present. As we moved from Gemini 2.5 to 3.0 and 3.1, many of the third-party solutions we had been comparing against simply became uncompetitive overnight. That's a signal: frontier model capabilities are advancing faster than specialized tooling can. So we stay close to the latest models, use the evals infrastructure to enable quick testing, keep our architecture modular so we can swap components, and we never stop re-evaluating. Trust isn't a one-time certification. It's a continuous process. The moment you stop testing, you're flying blind again.</p>
+<p><em>Leonard Wossnig is a co-founder and CTO at Forgent AI, a Berlin-based startup building domain-specific AI agents for winning public tenders.</em></p>
+<p class="post-note">The text is unchanged from the original. Pictures were turned grey to fit this site. Select a picture to see the original version.</p>
+        </div>
+        <footer class="post-footer"><a class="button primary" href="/writing/">All writing →</a><a class="button" href="https://www.linkedin.com/in/leonard-wossnig/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a></footer>
+      </article>
+    </main>
+        <footer class="site-footer">
+  <div class="shell footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="/"><span class="brand-text"><strong>Leonard Wossnig</strong></span></a>
+      <p>Building intelligent systems and the organisations around them, from frontier research to dependable products and companies.</p>
+    </div>
+    <div class="footer-column">
+      <h2>Explore</h2>
+      <nav aria-label="Footer navigation"><a href="/about/">About</a><a href="/work/">Work</a><a href="/writing/">Writing</a><a href="/research/">Research</a><a href="/interests/">Interests</a></nav>
+    </div>
+    <div class="footer-column">
+      <h2>Elsewhere</h2>
+      <nav aria-label="External profiles">
+        <a href="https://www.linkedin.com/in/leonard-wossnig/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=OAwZ1y4AAAAJ" target="_blank" rel="noreferrer">Google Scholar ↗</a>
+        <a href="https://medium.com/@leowossnig" target="_blank" rel="noreferrer">Personal Medium ↗</a>
+        <a href="https://forgent.medium.com/" target="_blank" rel="noreferrer">Forgent AI Medium ↗</a>
+        <a href="https://github.com/lwossnig" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </div>
+  <div class="shell footer-bottom"><span>© 2026 Leonard Wossnig</span><span>Static · accessible · deliberately lightweight</span></div>
+</footer>
+        <dialog class="command-dialog" data-command-dialog aria-label="Quick navigation">
+  <div class="command-top">
+    <label class="visually-hidden" for="command-search">Search the website</label>
+    <input id="command-search" type="search" placeholder="Go to a page, interest or role…" autocomplete="off" data-command-search>
+    <button class="command-close" type="button" data-command-close aria-label="Close quick navigation">Esc</button>
+  </div>
+  <div class="command-results">
+    <div data-command-group><p class="command-group-label" data-command-group-label>Navigate</p><a class="command-link" data-command-link href="/about/"><span>About</span><span>Open →</span></a><a class="command-link" data-command-link href="/work/"><span>Work</span><span>Open →</span></a><a class="command-link" data-command-link href="/writing/"><span>Writing</span><span>Open →</span></a><a class="command-link" data-command-link href="/research/"><span>Research</span><span>Open →</span></a><a class="command-link" data-command-link href="/interests/"><span>Interests</span><span>Open →</span></a></div>
+    <div data-command-group><p class="command-group-label" data-command-group-label>Interests</p><a class="command-link" data-command-link href="/interests/recursive-improvement/"><span>Learning systems &amp; recursive improvement</span><span>01</span></a><a class="command-link" data-command-link href="/interests/reliable-applied-ai/"><span>Applied AI</span><span>02</span></a><a class="command-link" data-command-link href="/interests/compounding-ai-products/"><span>Compounding AI products</span><span>03</span></a><a class="command-link" data-command-link href="/interests/company-building/"><span>Teams &amp; organisations that improve</span><span>04</span></a><a class="command-link" data-command-link href="/interests/ai-economics/"><span>AI, economics, society &amp; sovereignty</span><span>05</span></a><a class="command-link" data-command-link href="/interests/ai-native-organisations/"><span>AI-native teams &amp; organisations</span><span>06</span></a><a class="command-link" data-command-link href="/interests/scientific-machine-learning/"><span>AI for science</span><span>07</span></a></div>
+    <div data-command-group><p class="command-group-label" data-command-group-label>Professional work</p><a class="command-link" data-command-link href="/work/#forgent-ai"><span>Forgent AI · Co-founder &amp; CTO</span><span>Work</span></a><a class="command-link" data-command-link href="/work/#labgenius"><span>LabGenius · Chief Technology Officer</span><span>Work</span></a><a class="command-link" data-command-link href="/work/#odyssey"><span>Odyssey Therapeutics · VP of AI · NASDAQ: ODTX</span><span>Work</span></a><a class="command-link" data-command-link href="/work/#rahko"><span>Rahko · Co-founder &amp; CEO</span><span>Work</span></a><a class="command-link" data-command-link href="/work/#ucl"><span>University College London · PhD · Google PhD Fellow · Honorary Research Fellow</span><span>Work</span></a></div>
+  </div>
+</dialog>
+      </body>
+      </html>

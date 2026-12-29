@@ -193,6 +193,8 @@ def article_schema(item: dict, image: str) -> str:
         "keywords": item["topics"],
         "author": {"@type": "Person", "name": profile["name"], "url": SITE_URL},
     }
+    if item.get("original"):
+        obj["sameAs"] = item["original"]["url"]
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
 
@@ -372,7 +374,7 @@ def writing_body() -> str:
       <a class="archive-item" data-writing-item data-source="{e(item['source'])}" data-topics="{e('|'.join(t.lower() for t in item['topics']))}" data-title="{e(item['title'])}" data-summary="{e(item['summary'])}" data-date="{e(item['date'])}" href="{e(item['url'])}"{essay_attrs(item)}><span class="archive-date">{e(display_date(item['date']))}</span><div class="archive-title"><h2>{e(item['title'])}</h2><span>{e('Personal' if item['source']=='personal' else 'Forgent AI')} · {' · '.join(e(t) for t in item['topics'][:2])}</span></div><p>{e(item['summary'])}</p><span class="arrow">{essay_arrow(item)}</span></a>
     """) for item in sorted(writing, key=lambda x: x['date'], reverse=True))
     return dedent(f"""
-      <section class="shell page-hero no-visual"><div class="reveal"><p class="breadcrumb"><a href="/">Home</a> / Writing</p><h1>Find an essay by question, topic or source.</h1><p class="lede">Notes on AI, science, organisations and economics, published here, on Medium, LinkedIn and the Forgent AI blog.</p></div></section>
+      <section class="shell page-hero no-visual"><div class="reveal"><p class="breadcrumb"><a href="/">Home</a> / Writing</p><h1>Find an essay by question, topic or source.</h1><p class="lede">Notes on AI, science, organisations and economics, all in full on this site. Most first appeared on Medium, LinkedIn or the Forgent AI blog.</p></div></section>
       <section class="section flush-top"><div class="shell">
         <div class="writing-controls" aria-label="Writing filters">
           <label class="search-field"><span class="visually-hidden">Search writing</span><input type="search" data-writing-search placeholder="Search titles, summaries and topics…"></label>
@@ -384,7 +386,7 @@ def writing_body() -> str:
         <p class="results-line" data-writing-count aria-live="polite"></p>
         <div class="archive-list" data-writing-list>{items}</div><div class="empty-state" data-writing-empty hidden>No essays match the current filters.</div>
       </div></section>
-      <section class="section"><div class="shell">{section_heading('Follow the publications directly.','Each entry links to the full text on this site, Medium, LinkedIn or forgent.ai.')}<div class="source-grid"><a class="source-card reveal" href="{e(profile['links']['medium'])}" target="_blank" rel="noreferrer"><p class="meta-label">Personal</p><h3>Leo Wossnig on Medium</h3><p>Writing on scientific ML, drug discovery, economic ownership and related questions.</p><span class="card-link"><span>Open publication</span><span>↗</span></span></a><a class="source-card reveal" href="{e(profile['links']['forgent_medium'])}" target="_blank" rel="noreferrer"><p class="meta-label">Forgent AI</p><h3>Forgent AI on Medium</h3><p>Applied lessons on agents, reliable AI products and AI-native engineering organisations.</p><span class="card-link"><span>Open publication</span><span>↗</span></span></a></div></div></section>
+      <section class="section"><div class="shell">{section_heading('Follow the publications directly.','Essays that first appeared elsewhere link to their original.')}<div class="source-grid"><a class="source-card reveal" href="{e(profile['links']['medium'])}" target="_blank" rel="noreferrer"><p class="meta-label">Personal</p><h3>Leo Wossnig on Medium</h3><p>Writing on scientific ML, drug discovery, economic ownership and related questions.</p><span class="card-link"><span>Open publication</span><span>↗</span></span></a><a class="source-card reveal" href="{e(profile['links']['forgent_medium'])}" target="_blank" rel="noreferrer"><p class="meta-label">Forgent AI</p><h3>Forgent AI on Medium</h3><p>Applied lessons on agents, reliable AI products and AI-native engineering organisations.</p><span class="card-link"><span>Open publication</span><span>↗</span></span></a></div></div></section>
     """)
 
 
@@ -396,15 +398,22 @@ def post_body(item: dict) -> str:
     head, _, tail = item["title"].partition(": ")
     heading = re.sub(r"\w+-\w+", r'<span class="nowrap">\g<0></span>', e(head))
     subtitle = f'<p class="lede">{e(tail[:1].upper() + tail[1:])}</p>' if tail else ""
+    toc = f'<details class="post-contents"><summary>Contents</summary><ol>{contents}</ol></details>' if contents.count("<li>") > 1 else ""
+    date = f'<time datetime="{e(item["date"])}">{e(display_date(item["date"]))}</time>'
+    original = item.get("original")
+    if original:
+        meta = f'{e(profile["name"])} · {minutes} min read</p>\n          <p class="post-meta post-origin">Originally published: {date} on <a href="{e(original["url"])}" target="_blank" rel="noreferrer">{e(original["name"])} ↗</a>'
+    else:
+        meta = f'{e(profile["name"])} · {date} · {minutes} min read'
     return f"""
       <article class="shell post">
         <header class="post-header">
           <p class="breadcrumb"><a href="/">Home</a> / <a href="/writing/">Writing</a></p>
           <h1>{heading}</h1>
           {subtitle}
-          <p class="post-meta">{e(profile['name'])} · <time datetime="{e(item['date'])}">{e(display_date(item['date']))}</time> · {minutes} min read</p>
+          <p class="post-meta">{meta}</p>
         </header>
-        <details class="post-contents"><summary>Contents</summary><ol>{contents}</ol></details>
+        {toc}
         <div class="post-body">
 {text}
         </div>

@@ -26,7 +26,12 @@
       "LLMs"
     ],
     "summary": "Top models score alike on public leaderboards but differ in price, speed and how they fail. Evidence from leaderboards, eleven months of model changes in our product and a study of 58 tenders: the combination of models, prompt and harness, proven with your own evals, matters more than the choice of model.",
-    "url": "https://www.linkedin.com/pulse/best-model-only-platform-leonard-wossnig-d8mte/",
+    "url": "/writing/no-best-model/",
+    "original": {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/pulse/best-model-only-platform-leonard-wossnig-d8mte/"
+    },
+    "post": "no-best-model.html",
     "featured": false
   },
   {
@@ -40,7 +45,12 @@
       "Applied AI"
     ],
     "summary": "Which models, prompts and combinations find every document a bidder must submit. A test on 58 real EU tenders with answer keys, AI judges and a pass bar set in advance, and why the number that matters is how many tenders still have a miss, not the average.",
-    "url": "https://www.linkedin.com/pulse/what-ai-misses-1500-model-runs-58-real-tenders-leonard-wossnig-9rbce/",
+    "url": "/writing/what-ai-misses/",
+    "original": {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/pulse/what-ai-misses-1500-model-runs-58-real-tenders-leonard-wossnig-9rbce/"
+    },
+    "post": "what-ai-misses.html",
     "featured": false
   },
   {
@@ -54,13 +64,18 @@
       "AI-native organisations"
     ],
     "summary": "AI collapsed the cost of building, but deciding what “good” means did not. The case for more PM and design capacity, domain experts who own ground truth, and eval coverage chosen as a commercial decision aligned with go-to-market.",
-    "url": "https://medium.com/@leowossnig/the-coverage-gap-555c7eb19a93",
+    "url": "/writing/coverage-gap/",
+    "original": {
+      "name": "Medium",
+      "url": "https://medium.com/@leowossnig/the-coverage-gap-555c7eb19a93"
+    },
+    "post": "coverage-gap.html",
     "featured": true
   },
   {
     "id": "recursive-self-improvement-2026",
     "title": "Recursive Self-Improvement, Model Advances and Implications for AI Products in 2026",
-    "date": "2026-07-16",
+    "date": "2026-06-12",
     "source": "personal",
     "topics": [
       "Recursive improvement",
@@ -68,7 +83,12 @@
       "Strategy"
     ],
     "summary": "What recursive model improvement means for application companies: intelligence and harnesses commoditise, while proprietary outcomes, evals, workflow knowledge, trust and feedback loops can compound.",
-    "url": "https://medium.com/@leowossnig/recursive-self-improvement-model-advances-and-implications-for-ai-products-in-2026-4a6c4069a052?postPublishedType=repub",
+    "url": "/writing/recursive-self-improvement-2026/",
+    "original": {
+      "name": "Medium",
+      "url": "https://medium.com/@leowossnig/recursive-self-improvement-model-advances-and-implications-for-ai-products-in-2026-4a6c4069a052?postPublishedType=repub"
+    },
+    "post": "recursive-self-improvement-2026.html",
     "featured": true
   },
   {
@@ -82,7 +102,12 @@
       "Ownership"
     ],
     "summary": "When AI performs the work, the durable value may sit in mobile intellectual-property rents. The essay asks how owner and importer economies should respond differently.",
-    "url": "https://medium.com/@leowossnig/who-will-own-the-ai-economy-4726ed68c43c",
+    "url": "/writing/who-will-own-the-ai-economy/",
+    "original": {
+      "name": "Medium",
+      "url": "https://medium.com/@leowossnig/who-will-own-the-ai-economy-4726ed68c43c"
+    },
+    "post": "who-will-own-the-ai-economy.html",
     "featured": true
   },
   {
@@ -96,7 +121,12 @@
       "AI applications"
     ],
     "summary": "What remains defensible as foundation-model providers move up the stack and implementation costs compress: data, networks, relationships and accumulated product judgement.",
-    "url": "https://forgent.medium.com/defensibility-in-the-age-of-ai-2026-81dc59566dc8",
+    "url": "/writing/defensibility-in-the-age-of-ai/",
+    "original": {
+      "name": "Forgent AI on Medium",
+      "url": "https://forgent.medium.com/defensibility-in-the-age-of-ai-2026-81dc59566dc8"
+    },
+    "post": "defensibility-in-the-age-of-ai.html",
     "featured": true
   },
   {
@@ -110,7 +140,12 @@
       "Organisations"
     ],
     "summary": "Why document-heavy, rules-based and verifiable procurement workflows are structurally suited to agentic automation, and why organisational learning compounds.",
-    "url": "https://forgent.medium.com/autonomous-agents-procurement-and-bid-management-are-next-8d334be69a93",
+    "url": "/writing/autonomous-agents-in-procurement/",
+    "original": {
+      "name": "Forgent AI on Medium",
+      "url": "https://forgent.medium.com/autonomous-agents-procurement-and-bid-management-are-next-8d334be69a93"
+    },
+    "post": "autonomous-agents-in-procurement.html",
     "featured": true
   },
   {
@@ -124,7 +159,12 @@
       "Product"
     ],
     "summary": "Operating principles for teams rebuilding engineering, product and design workflows around increasingly autonomous systems.",
-    "url": "https://forgent.medium.com/building-ai-enabled-engineering-product-design-teams-in-2026-8587e568c0cf",
+    "url": "/writing/ai-enabled-teams/",
+    "original": {
+      "name": "Forgent AI on Medium",
+      "url": "https://forgent.medium.com/building-ai-enabled-engineering-product-design-teams-in-2026-8587e568c0cf"
+    },
+    "post": "ai-enabled-teams.html",
     "featured": true
   },
   {
@@ -138,7 +178,12 @@
       "Procurement"
     ],
     "summary": "An interview on trust, benchmarks and reliable AI agents in public procurement: why published benchmarks overfit, and why a system that bids for contracts needs its own tests on real tender data.",
-    "url": "https://www.forgent.ai/resources/blog/don-t-trust-what-you-haven-t-tested-yourself",
+    "url": "/writing/dont-trust-what-you-havent-tested/",
+    "original": {
+      "name": "the Forgent AI blog",
+      "url": "https://www.forgent.ai/resources/blog/don-t-trust-what-you-haven-t-tested-yourself"
+    },
+    "post": "dont-trust-what-you-havent-tested.html",
     "featured": false
   },
   {
@@ -152,7 +197,12 @@
       "LLMs"
     ],
     "summary": "A practical account of model choice, chunking, evaluation and iteration while turning an extraction demo into a system with reliable recall.",
-    "url": "https://forgent.medium.com/beyond-the-hype-lessons-learned-from-building-an-llm-based-extraction-mvp-a969d4ac0fcf",
+    "url": "/writing/beyond-the-hype/",
+    "original": {
+      "name": "Forgent AI on Medium",
+      "url": "https://forgent.medium.com/beyond-the-hype-lessons-learned-from-building-an-llm-based-extraction-mvp-a969d4ac0fcf"
+    },
+    "post": "beyond-the-hype.html",
     "featured": true
   },
   {
@@ -166,7 +216,12 @@
       "AlphaFold"
     ],
     "summary": "A measured assessment of AlphaFold 3, its evaluation limitations, failure modes, data constraints and the open problem of moving from structure toward function.",
-    "url": "https://medium.com/@leowossnig/alphafold3-whats-next-in-computational-drug-discovery-2da534c0845e",
+    "url": "/writing/alphafold3/",
+    "original": {
+      "name": "Medium",
+      "url": "https://medium.com/@leowossnig/alphafold3-whats-next-in-computational-drug-discovery-2da534c0845e"
+    },
+    "post": "alphafold3.html",
     "featured": false
   },
   {
@@ -180,7 +235,12 @@
       "Evaluation"
     ],
     "summary": "Lessons from the CACHE competition and an argument for transparent, independent benchmarking, including a public challenge for computational antibody design.",
-    "url": "https://medium.com/@leowossnig/the-importance-of-open-innovation-in-drug-discovery-lessons-from-the-cache-competition-and-a-call-98d4d5fed839",
+    "url": "/writing/open-innovation-in-drug-discovery/",
+    "original": {
+      "name": "Medium",
+      "url": "https://medium.com/@leowossnig/the-importance-of-open-innovation-in-drug-discovery-lessons-from-the-cache-competition-and-a-call-98d4d5fed839"
+    },
+    "post": "open-innovation-in-drug-discovery.html",
     "featured": false
   },
   {
@@ -194,7 +254,50 @@
       "Evidence"
     ],
     "summary": "A distinction between where machine learning already improves individual discovery stages and claims that cannot yet be supported by clinical outcomes.",
-    "url": "https://medium.com/@leowossnig/ai-in-dd-where-are-the-success-stories-1a668a145711",
+    "url": "/writing/ai-in-drug-discovery/",
+    "original": {
+      "name": "Medium",
+      "url": "https://medium.com/@leowossnig/ai-in-dd-where-are-the-success-stories-1a668a145711"
+    },
+    "post": "ai-in-drug-discovery.html",
+    "featured": false
+  },
+  {
+    "id": "five-vs-drug-discovery-data",
+    "title": "The Right Data for Good Results: Introducing the 5 ‘V’s of Drug Discovery Data",
+    "date": "2023-07-27",
+    "source": "personal",
+    "topics": [
+      "Drug discovery",
+      "Scientific ML",
+      "Data"
+    ],
+    "summary": "What good data means for machine learning in drug discovery, from veracity to value, and the technology, assays and team culture needed to produce it.",
+    "url": "/writing/five-vs-of-drug-discovery-data/",
+    "original": {
+      "name": "Medium",
+      "url": "https://medium.com/@leowossnig/the-right-data-for-good-results-introducing-the-5-vs-of-drug-discovery-data-331e29c683c5"
+    },
+    "post": "five-vs-of-drug-discovery-data.html",
+    "featured": false
+  },
+  {
+    "id": "generative-design-dd",
+    "title": "Where is generative design in drug discovery today?",
+    "date": "2023-07-03",
+    "source": "personal",
+    "topics": [
+      "Drug discovery",
+      "Scientific ML",
+      "Generative design"
+    ],
+    "summary": "A review of de novo molecular design: which common criticisms are outdated, and why data, new targets and team culture remain the harder problems.",
+    "url": "/writing/generative-design-in-drug-discovery/",
+    "original": {
+      "name": "Medium",
+      "url": "https://medium.com/@leowossnig/where-is-generative-design-in-drug-discovery-today-7234945177cf"
+    },
+    "post": "generative-design-in-drug-discovery.html",
     "featured": false
   }
 ]
