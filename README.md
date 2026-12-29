@@ -24,6 +24,8 @@ content/interests.json
 content/writing.json
 ```
 
+To host an essay on this site, save its HTML body in `content/posts/` and add an entry to `content/writing.json` with `"url": "/writing/<slug>/"`, `"post": "<file>.html"` and, optionally, an `"image"` for link previews.
+
 After an edit, rebuild, validate and stage the site:
 
 ```bash

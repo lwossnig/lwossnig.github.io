@@ -1137,3 +1137,63 @@ html[data-palette="blue"][data-theme="light"] .command-dialog::backdrop { backgr
   a { color: #111; text-decoration: underline; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Essays hosted on this site */
+.post { position: relative; z-index: 1; max-width: 860px; margin-block: calc(var(--header-height) + 36px) 90px; padding: clamp(28px,5vw,64px) clamp(20px,6vw,70px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg); overflow-wrap: break-word; }
+.post-header { padding-bottom: 28px; }
+.post-header h1 { margin-bottom: 18px; font-family: var(--display); font-size: clamp(38px,5.6vw,62px); font-weight: 400; letter-spacing: -.045em; line-height: 1.02; }
+.post-header .lede { margin-bottom: 22px; color: var(--text-soft); font-size: clamp(18px,1.9vw,22px); }
+.post-header .nowrap { white-space: nowrap; }
+.post-meta { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+.post-contents { margin-bottom: 34px; padding: 14px 0; border-block: 1px solid var(--line); color: var(--text-soft); font-size: 15px; }
+.post-contents summary { cursor: pointer; }
+.post-contents ol { margin: 14px 0 4px; padding-left: 22px; }
+.post-contents li { margin-bottom: 7px; }
+.post-contents a:hover { text-decoration: underline; }
+.post-body { color: var(--text-soft); font-size: 17.5px; line-height: 1.7; }
+.post-body p { margin: 0 0 1.25em; }
+.post-body h2,
+.post-body h3 { color: var(--text); font-family: var(--display); font-weight: 400; letter-spacing: -.025em; line-height: 1.16; scroll-margin-top: calc(var(--header-height) + 20px); }
+.post-body h2 { margin: 2em 0 .7em; font-size: clamp(27px,3.4vw,36px); }
+.post-body h3 { margin: 1.7em 0 .6em; font-size: clamp(21px,2.4vw,26px); }
+.post-body a { color: var(--text); text-decoration: underline; text-decoration-color: var(--dim); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.post-body a:hover { text-decoration-color: currentColor; }
+.post-body strong { color: var(--text); font-weight: 600; }
+.post-body abbr { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.post-body ol,
+.post-body ul { margin: 0 0 1.4em; padding-left: 1.4em; }
+.post-body li { margin-bottom: .8em; padding-left: .2em; }
+.post-body li p { margin-bottom: 0; }
+.post-body figure { margin: 2.1em 0 2.3em; }
+.post-body figcaption { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.post-body figcaption a { color: var(--text-soft); }
+.post-figure-image { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; cursor: zoom-in; }
+.post-figure-image img { display: block; width: 100%; height: auto; }
+.post-body .post-figure-title { margin-bottom: 12px; color: var(--text); font-size: 15.5px; font-weight: 600; }
+.post-chart { display: block; width: 100%; max-width: 580px; height: auto; fill: var(--text); font-family: var(--sans); font-size: 13.5px; }
+.post-chart .quiet { fill: var(--muted); }
+.post-chart .axis { stroke: var(--dim); }
+.post-chart .grid { stroke: var(--line); }
+.post-chart .line { fill: none; stroke: var(--text); stroke-width: 1.6; }
+.post-chart .dashed { stroke-dasharray: 5 4; }
+.post-chart .solid { fill: var(--text); stroke: var(--bg); stroke-width: 2; }
+.post-chart .open { fill: var(--bg); stroke: var(--text); stroke-width: 1.6; }
+.post-bars { display: grid; margin: 0; gap: 9px; color: var(--text); font-size: 15px; line-height: 1.35; }
+.post-bars div { display: grid; grid-template-columns: minmax(0,300px) minmax(0,1fr); gap: 14px; align-items: center; }
+.post-bars dt { text-align: right; }
+.post-bars dd { display: flex; margin: 0; gap: 8px; align-items: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+.post-bars dd span { flex: none; height: 16px; border-radius: 0 3px 3px 0; background: var(--muted); }
+.post-body .post-note { margin-top: 2.4em; padding-top: 1.3em; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; }
+body:has(.post) .living-field-status > :not([data-field-action]) { display: none; }
+.post-footer { display: flex; padding-top: 22px; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 640px) {
+  .post { width: 100%; margin-top: calc(var(--header-height) + 8px); border-inline: 0; border-radius: 0; }
+  .post-body { font-size: 17px; }
+  .post-chart { font-size: 15px; }
+  .post-bars div { grid-template-columns: 1fr; gap: 3px; }
+  .post-bars dt { text-align: left; }
+}
+@media print {
+  .post { max-width: none; margin: 0; padding: 0; border: 0; background: none; }
+  .post-contents, .post-footer { display: none; }
+}

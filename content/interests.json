@@ -12,6 +12,7 @@
       "Which bottlenecks disappear, and which simply move, when an improvement loop accelerates?"
     ],
     "writing_ids": [
+      "exponential-advantage",
       "recursive-self-improvement-2026",
       "ai-enabled-teams",
       "llm-extraction-mvp"
@@ -146,6 +147,7 @@
       "How should multi-human, multi-agent systems share context, responsibility, authority and credit?"
     ],
     "writing_ids": [
+      "exponential-advantage",
       "coverage-gap",
       "ai-enabled-teams",
       "autonomous-agents-procurement",
