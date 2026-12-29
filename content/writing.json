@@ -1,5 +1,21 @@
 [
   {
+    "id": "exponential-advantage",
+    "title": "The exponential advantage of AI-first organisations: what 2026 showed, and what comes next",
+    "date": "2026-12-29",
+    "source": "personal",
+    "topics": [
+      "AI-native organisations",
+      "AI agents",
+      "Recursive improvement"
+    ],
+    "summary": "The capabilities of AI grew exponentially in 2026, but most companies still work as before. What changed this year, why the gap keeps growing, and what organisations and teams need to change to not be left behind.",
+    "url": "/writing/exponential-advantage/",
+    "post": "exponential-advantage.html",
+    "image": "/assets/img/writing/exponential-advantage/card.jpg",
+    "featured": true
+  },
+  {
     "id": "no-best-model",
     "title": "There Is No Best Model, Only a Best Platform",
     "date": "2026-11-09",

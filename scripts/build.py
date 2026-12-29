@@ -36,6 +36,23 @@ def external_link(label: str, url: str, cls: str = "") -> str:
     return f'<a{f" class={e(cls)!r}" if cls else ""} href="{e(url)}" target="_blank" rel="noreferrer">{e(label)} ↗</a>'
 
 
+def is_post(item: dict) -> bool:
+    """Essays with a "post" file are hosted on this site; all others link out."""
+    return bool(item.get("post"))
+
+
+def essay_attrs(item: dict) -> str:
+    return "" if is_post(item) else ' target="_blank" rel="noreferrer"'
+
+
+def essay_arrow(item: dict) -> str:
+    return "→" if is_post(item) else "↗"
+
+
+def absolute_url(url: str) -> str:
+    return SITE_URL + url if url.startswith("/") else url
+
+
 def living_background() -> str:
     return dedent("""
       <div class="living-field" data-living-field data-particle-count="30000" data-adaptive-density>
@@ -162,7 +179,24 @@ def person_schema() -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
 
-def page(*, title: str, description: str, path: str, body: str, active: str | None = None, scripts: list[str] | None = None) -> str:
+def article_schema(item: dict, image: str) -> str:
+    obj = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": item["title"],
+        "description": item["summary"],
+        "datePublished": item["date"],
+        "url": absolute_url(item["url"]),
+        "mainEntityOfPage": absolute_url(item["url"]),
+        "image": SITE_URL + image,
+        "inLanguage": "en-GB",
+        "keywords": item["topics"],
+        "author": {"@type": "Person", "name": profile["name"], "url": SITE_URL},
+    }
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+
+
+def page(*, title: str, description: str, path: str, body: str, active: str | None = None, scripts: list[str] | None = None, og_type: str = "website", og_title: str | None = None, image: str = "/assets/img/og-card-mono.png", head: str = "") -> str:
     canonical = SITE_URL + path
     if path.endswith("/") is False and path != "/404.html":
         canonical += "/"
@@ -182,20 +216,20 @@ def page(*, title: str, description: str, path: str, body: str, active: str | No
         <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
         <link rel="manifest" href="/site.webmanifest">
         <link rel="alternate" type="application/rss+xml" title="Leonard Wossnig: Writing" href="/rss.xml">
-        <meta property="og:type" content="website">
-        <meta property="og:title" content="{e(title)}">
+        <meta property="og:type" content="{e(og_type)}">
+        <meta property="og:title" content="{e(og_title or title)}">
         <meta property="og:description" content="{e(description)}">
         <meta property="og:url" content="{e(canonical)}">
-        <meta property="og:image" content="{SITE_URL}/assets/img/og-card-mono.png">
+        <meta property="og:image" content="{SITE_URL}{e(image)}">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="{e(title)}">
+        <meta name="twitter:title" content="{e(og_title or title)}">
         <meta name="twitter:description" content="{e(description)}">
-        <meta name="twitter:image" content="{SITE_URL}/assets/img/og-card-mono.png">
+        <meta name="twitter:image" content="{SITE_URL}{e(image)}">
         <script>(()=>{{const r=document.documentElement,q=new URLSearchParams(location.search),pv=['green','mono','blue'],tv=['light','dark'],gv=['editorial','mint','signal','interface','sage'],qp=q.get('palette'),qt=q.get('theme'),qg=q.get('tone'),p=pv.includes(qp)?qp:'mono',h=new Date().getHours();let t=tv.includes(qt)?qt:(h>=19||h<7?'dark':'light'),g=gv.includes(qg)?qg:'editorial';if(!tv.includes(qt))try{{const s=sessionStorage.getItem('leonard-theme-override');if(tv.includes(s))t=s}}catch(_){{}}if(!gv.includes(qg))try{{const s=localStorage.getItem('leonard-green-tone');if(gv.includes(s))g=s}}catch(_){{}}r.dataset.palette=p;r.dataset.theme=t;r.dataset.greenTone=g;r.style.colorScheme=t;window.__SITE_APPEARANCE__={{palette:p,theme:t,greenTone:g,carryPalette:pv.includes(qp),carryTheme:tv.includes(qt),carryTone:gv.includes(qg)}};const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=p==='mono'?(t==='dark'?'#0b0b0a':'#f8f7f5'):p==='blue'?(t==='dark'?'#0c1018':'#f8f8f6'):(t==='dark'?'#0d1016':'#fafaf9')}})()</script>
         <link rel="stylesheet" href="/assets/css/site.css">
-        <script type="application/ld+json">{person_schema()}</script>
+        <script type="application/ld+json">{person_schema()}</script>{head}
         {script_tags}
       </head>
       <body>
@@ -214,6 +248,8 @@ def section_heading(title: str, note: str = "") -> str:
 
 
 def read_on(url: str) -> str:
+    if url.startswith("/"):
+        return "Read on this site"
     host = re.sub(r"^https?://(www\.)?", "", url).split("/")[0]
     if host.endswith("linkedin.com"):
         return "Read on LinkedIn"
@@ -224,11 +260,11 @@ def read_on(url: str) -> str:
 
 def essay_card(item: dict, h: str = "h3") -> str:
     return dedent(f"""
-      <a class="essay-card reveal" href="{e(item['url'])}" target="_blank" rel="noreferrer">
+      <a class="essay-card reveal" href="{e(item['url'])}"{essay_attrs(item)}>
         <span class="essay-meta">{e('Personal' if item['source']=='personal' else 'Forgent AI')} · {e(display_date(item['date']))}</span>
         <{h}>{e(item['title'])}</{h}>
         <p>{e(item['summary'])}</p>
-        <span class="card-link"><span>{e(read_on(item['url']))}</span><span>↗</span></span>
+        <span class="card-link"><span>{e(read_on(item['url']))}</span><span>{essay_arrow(item)}</span></span>
       </a>
     """).strip()
 
@@ -333,10 +369,10 @@ def writing_body() -> str:
     topic_options = '<option value="all">All topics</option>' + "".join(f'<option value="{e(t.lower())}">{e(t)}</option>' for t in topics)
     year_options = '<option value="all">All years</option>' + "".join(f'<option value="{e(y)}">{e(y)}</option>' for y in years)
     items = "".join(dedent(f"""
-      <a class="archive-item" data-writing-item data-source="{e(item['source'])}" data-topics="{e('|'.join(t.lower() for t in item['topics']))}" data-title="{e(item['title'])}" data-summary="{e(item['summary'])}" data-date="{e(item['date'])}" href="{e(item['url'])}" target="_blank" rel="noreferrer"><span class="archive-date">{e(display_date(item['date']))}</span><div class="archive-title"><h2>{e(item['title'])}</h2><span>{e('Personal' if item['source']=='personal' else 'Forgent AI')} · {' · '.join(e(t) for t in item['topics'][:2])}</span></div><p>{e(item['summary'])}</p><span class="arrow">↗</span></a>
+      <a class="archive-item" data-writing-item data-source="{e(item['source'])}" data-topics="{e('|'.join(t.lower() for t in item['topics']))}" data-title="{e(item['title'])}" data-summary="{e(item['summary'])}" data-date="{e(item['date'])}" href="{e(item['url'])}"{essay_attrs(item)}><span class="archive-date">{e(display_date(item['date']))}</span><div class="archive-title"><h2>{e(item['title'])}</h2><span>{e('Personal' if item['source']=='personal' else 'Forgent AI')} · {' · '.join(e(t) for t in item['topics'][:2])}</span></div><p>{e(item['summary'])}</p><span class="arrow">{essay_arrow(item)}</span></a>
     """) for item in sorted(writing, key=lambda x: x['date'], reverse=True))
     return dedent(f"""
-      <section class="shell page-hero no-visual"><div class="reveal"><p class="breadcrumb"><a href="/">Home</a> / Writing</p><h1>Find an essay by question, topic or source.</h1><p class="lede">Notes on AI, science, organisations and economics, published on Medium, LinkedIn and the Forgent AI blog.</p></div></section>
+      <section class="shell page-hero no-visual"><div class="reveal"><p class="breadcrumb"><a href="/">Home</a> / Writing</p><h1>Find an essay by question, topic or source.</h1><p class="lede">Notes on AI, science, organisations and economics, published here, on Medium, LinkedIn and the Forgent AI blog.</p></div></section>
       <section class="section flush-top"><div class="shell">
         <div class="writing-controls" aria-label="Writing filters">
           <label class="search-field"><span class="visually-hidden">Search writing</span><input type="search" data-writing-search placeholder="Search titles, summaries and topics…"></label>
@@ -348,8 +384,33 @@ def writing_body() -> str:
         <p class="results-line" data-writing-count aria-live="polite"></p>
         <div class="archive-list" data-writing-list>{items}</div><div class="empty-state" data-writing-empty hidden>No essays match the current filters.</div>
       </div></section>
-      <section class="section"><div class="shell">{section_heading('Follow the publications directly.','Each entry links to the full text on Medium, LinkedIn or forgent.ai.')}<div class="source-grid"><a class="source-card reveal" href="{e(profile['links']['medium'])}" target="_blank" rel="noreferrer"><p class="meta-label">Personal</p><h3>Leo Wossnig on Medium</h3><p>Writing on scientific ML, drug discovery, economic ownership and related questions.</p><span class="card-link"><span>Open publication</span><span>↗</span></span></a><a class="source-card reveal" href="{e(profile['links']['forgent_medium'])}" target="_blank" rel="noreferrer"><p class="meta-label">Forgent AI</p><h3>Forgent AI on Medium</h3><p>Applied lessons on agents, reliable AI products and AI-native engineering organisations.</p><span class="card-link"><span>Open publication</span><span>↗</span></span></a></div></div></section>
+      <section class="section"><div class="shell">{section_heading('Follow the publications directly.','Each entry links to the full text on this site, Medium, LinkedIn or forgent.ai.')}<div class="source-grid"><a class="source-card reveal" href="{e(profile['links']['medium'])}" target="_blank" rel="noreferrer"><p class="meta-label">Personal</p><h3>Leo Wossnig on Medium</h3><p>Writing on scientific ML, drug discovery, economic ownership and related questions.</p><span class="card-link"><span>Open publication</span><span>↗</span></span></a><a class="source-card reveal" href="{e(profile['links']['forgent_medium'])}" target="_blank" rel="noreferrer"><p class="meta-label">Forgent AI</p><h3>Forgent AI on Medium</h3><p>Applied lessons on agents, reliable AI products and AI-native engineering organisations.</p><span class="card-link"><span>Open publication</span><span>↗</span></span></a></div></div></section>
     """)
+
+
+def post_body(item: dict) -> str:
+    text = (CONTENT / "posts" / item["post"]).read_text(encoding="utf-8").strip()
+    prose = re.sub(r"<figure>.*?</figure>", " ", text, flags=re.S)
+    minutes = max(1, round(len(re.sub(r"<[^>]+>", " ", prose).split()) / 230))
+    contents = "".join(f'<li><a href="#{sid}">{label}</a></li>' for sid, label in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', text))
+    head, _, tail = item["title"].partition(": ")
+    heading = re.sub(r"\w+-\w+", r'<span class="nowrap">\g<0></span>', e(head))
+    subtitle = f'<p class="lede">{e(tail[:1].upper() + tail[1:])}</p>' if tail else ""
+    return f"""
+      <article class="shell post">
+        <header class="post-header">
+          <p class="breadcrumb"><a href="/">Home</a> / <a href="/writing/">Writing</a></p>
+          <h1>{heading}</h1>
+          {subtitle}
+          <p class="post-meta">{e(profile['name'])} · <time datetime="{e(item['date'])}">{e(display_date(item['date']))}</time> · {minutes} min read</p>
+        </header>
+        <details class="post-contents"><summary>Contents</summary><ol>{contents}</ol></details>
+        <div class="post-body">
+{text}
+        </div>
+        <footer class="post-footer"><a class="button primary" href="/writing/">All writing →</a><a class="button" href="{e(profile['links']['linkedin'])}" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a></footer>
+      </article>
+    """
 
 
 def interests_body() -> str:
@@ -365,7 +426,7 @@ def interests_body() -> str:
 
 def interest_body(item: dict) -> str:
     questions = "".join(f"<li>{e(q)}</li>" for q in item['questions'])
-    wlinks = "".join(f'<a class="related-link" href="{e(writing_by_id[x]["url"])}" target="_blank" rel="noreferrer"><strong>{e(writing_by_id[x]["title"])}</strong><span>Essay · {e(display_date(writing_by_id[x]["date"]))} ↗</span></a>' for x in item['writing_ids']) or '<p class="muted">No linked essays yet.</p>'
+    wlinks = "".join(f'<a class="related-link" href="{e(writing_by_id[x]["url"])}"{essay_attrs(writing_by_id[x])}><strong>{e(writing_by_id[x]["title"])}</strong><span>Essay · {e(display_date(writing_by_id[x]["date"]))} {essay_arrow(writing_by_id[x])}</span></a>' for x in item['writing_ids']) or '<p class="muted">No linked essays yet.</p>'
     own_research = "".join(f'<a class="related-link" href="{e(publications_by_id[x]["url"])}" target="_blank" rel="noreferrer"><strong>{e(publications_by_id[x]["title"])}</strong><span>Research · {e(publications_by_id[x]["year"])} ↗</span></a>' for x in item['publication_ids'])
     external_research = "".join(f'<a class="related-link" href="{e(url)}" target="_blank" rel="noreferrer"><strong>{e(title)}</strong><span>{e(meta)} ↗</span></a>' for title, meta, url in item.get('external_research', []))
     plinks = own_research + external_research or '<p class="muted">No linked publications yet.</p>'
@@ -400,13 +461,18 @@ pages = [
 ]
 for item in interests:
     pages.append((f"interests/{item['id']}/index.html", page(title=f"{item['title']} | Leonard Wossnig", description=item['short'], path=f"/interests/{item['id']}/", body=interest_body(item), active="interests")))
+posts = [item for item in writing if is_post(item)]
+for item in posts:
+    image = item.get("image", "/assets/img/og-card-mono.png")
+    schema = f'\n        <meta property="article:published_time" content="{e(item["date"])}">\n        <script type="application/ld+json">{article_schema(item, image)}</script>'
+    pages.append((f"{item['url'].strip('/')}/index.html", page(title=f"{item['title']} | {profile['name']}", og_title=item["title"], description=item["summary"], path=item["url"], body=post_body(item), active="writing", og_type="article", image=image, head=schema)))
 pages.append(("404.html", page(title="Page not found | Leonard Wossnig", description="The requested page does not exist.", path="/404.html", body=not_found_body())))
 
 for rel, content in pages:
     write(rel, content)
 
 # Sitemap
-urls = ["/", "/about/", "/work/", "/writing/", "/research/", "/interests/"] + [f"/interests/{item['id']}/" for item in interests]
+urls = ["/", "/about/", "/work/", "/writing/", "/research/", "/interests/"] + [f"/interests/{item['id']}/" for item in interests] + [item["url"] for item in posts]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(f"  <url><loc>{SITE_URL}{u}</loc></url>" for u in urls) + "\n</urlset>")
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml")
 
@@ -414,7 +480,7 @@ write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml")
 rss_items = []
 for item in sorted(writing, key=lambda x: x['date'], reverse=True):
     dt = datetime.strptime(item['date'], "%Y-%m-%d").strftime("%a, %d %b %Y 00:00:00 +0000")
-    rss_items.append(f"<item><title>{e(item['title'])}</title><link>{e(item['url'])}</link><guid>{e(item['url'])}</guid><pubDate>{dt}</pubDate><description>{e(item['summary'])}</description></item>")
+    rss_items.append(f"<item><title>{e(item['title'])}</title><link>{e(absolute_url(item['url']))}</link><guid>{e(absolute_url(item['url']))}</guid><pubDate>{dt}</pubDate><description>{e(item['summary'])}</description></item>")
 write("rss.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Leonard Wossnig: Writing</title><link>{SITE_URL}/writing/</link><description>Writing on AI, science, organisations and economics.</description>{"".join(rss_items)}</channel></rss>')
 
 manifest = {

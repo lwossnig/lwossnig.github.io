@@ -73,7 +73,7 @@ def resolve_local(source: Path, raw: str) -> tuple[Path, str]:
 html_files = sorted(
     path
     for path in ROOT.rglob('*.html')
-    if path.relative_to(ROOT).parts[0] not in {'dist', '_site'}
+    if path.relative_to(ROOT).parts[0] not in {'dist', '_site', 'content'}
 )
 inspectors: dict[Path, Inspector] = {}
 for file in html_files:
@@ -236,7 +236,7 @@ for token in ('juliaConnectedStages', 'juliaFilledPoints', 'juliaOrbitProfile', 
     if token not in fractal_script:
         errors.append(f'assets/js/fractal.js: missing structured Julia generator {token}')
 
-expected_html_files = 7 + len(content.get('interests.json', []))
+expected_html_files = 7 + len(content.get('interests.json', [])) + sum(1 for item in content.get('writing.json', []) if item.get('post'))
 if len(html_files) != expected_html_files: errors.append(f'expected {expected_html_files} HTML pages, found {len(html_files)}')
 if errors:
     print('Validation failed:')
