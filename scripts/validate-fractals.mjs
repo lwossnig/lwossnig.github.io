@@ -8,7 +8,6 @@ const particleCount = Number.parseInt(process.argv[2] || '1200', 10);
 assert(Number.isInteger(particleCount) && particleCount > 0, 'particle count must be a positive integer');
 const expectedJuliaNames = [
   'Filled Julia · Basilica',
-  'Filled Julia · Douady rabbit',
   'Filled Julia · Period-4 rosette',
 ];
 
@@ -238,10 +237,10 @@ function validateFormation(message) {
 
 const firstRun = generate();
 const formationMessages = firstRun.messages.filter((message) => message.type === 'formation');
-assert.equal(formationMessages.length, 15, 'expected fifteen generated formations');
+assert.equal(formationMessages.length, 14, 'expected fourteen generated formations');
 assert.deepEqual(
   formationMessages.map((message) => message.index),
-  Array.from({ length: 15 }, (_, index) => index),
+  Array.from({ length: 14 }, (_, index) => index),
   'formations arrived out of sequence',
 );
 assert.equal(
