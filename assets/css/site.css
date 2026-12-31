@@ -353,7 +353,16 @@ main { position: relative; z-index: 1; min-height: 70vh; }
 .hero-facts dt { margin-bottom: 6px; color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: 0.09em; text-transform: uppercase; }
 .hero-facts dd { margin: 0; color: var(--text-soft); font-size: 13px; line-height: 1.4; }
 
-.living-field { position: fixed; z-index: 0; overflow: hidden; pointer-events: none; inset: 0; }
+.living-field { position: fixed; z-index: 0; overflow: hidden; pointer-events: none; inset: 0; height: 100vh; height: 100lvh; }
+/* The background film lies below the simple figures and takes over from them. */
+.film,
+.film-veil { position: fixed; pointer-events: none; inset: 0; width: 100%; height: 100vh; height: 100lvh; max-width: none; }
+/* During a scene the film calms down behind the text: at the side of the text
+   while the top of a page is on the screen, everywhere after scrolling. */
+.film-veil { opacity: 0; background: linear-gradient(90deg, rgba(var(--reading-veil-rgb), .62) 8%, rgba(var(--reading-veil-rgb), .46) 36%, rgba(var(--reading-veil-rgb), 0) 62%); }
+.film-veil::after { position: absolute; content: ""; inset: 0; opacity: var(--film-read, 0); background: rgba(var(--reading-veil-rgb), .58); transition: opacity 500ms ease; }
+html[data-film] .hero-facts { position: relative; isolation: isolate; }
+html[data-film] .hero-facts::before { position: absolute; z-index: -1; pointer-events: none; content: ""; inset: -10px -46px -16px; background: linear-gradient(90deg, rgba(var(--reading-veil-rgb), .8) 0%, rgba(var(--reading-veil-rgb), .8) 84%, rgba(var(--reading-veil-rgb), 0) 100%); filter: blur(14px); }
 .living-field canvas { position: absolute; width: 100vw; height: 100vh; max-width: none; opacity: .9; inset: 0; }
 .living-field-vignette { position: absolute; z-index: 2; pointer-events: none; inset: 0; background: radial-gradient(ellipse at center, rgba(13,16,22,.05) 10%, rgba(13,16,22,.14) 62%, rgba(13,16,22,.7) 100%), linear-gradient(90deg, rgba(13,16,22,.46), transparent 34%, transparent 72%, rgba(13,16,22,.38)); }
 .green-tone-picker {
@@ -728,6 +737,7 @@ html[data-theme="light"] .command-link:hover { background: var(--accent-soft); }
 
 /* Review palette: warm paper, ink, graphite and titanium. */
 html[data-palette="mono"] {
+  --reading-veil-rgb: 9, 9, 8;
   color-scheme: dark;
   --bg: #0b0b0a;
   --bg-elevated: #121211;
@@ -757,6 +767,7 @@ html[data-palette="mono"] {
 }
 
 html[data-palette="mono"][data-theme="light"] {
+  --reading-veil-rgb: 248, 247, 245;
   color-scheme: light;
   --bg: #f8f7f5;
   --bg-elevated: #ffffff;
@@ -1026,6 +1037,7 @@ html[data-palette="blue"][data-theme="light"] .command-dialog::backdrop { backgr
 }
 
 @media (max-width: 880px) {
+  .film-veil { background: rgba(var(--reading-veil-rgb), .6); }
   :root { --shell: min(100% - 40px, 760px); --header-height: 68px; }
   .desktop-nav, .header-link, .quick-nav-button { display: none; }
   .brand { min-width: 0; }
@@ -1131,7 +1143,7 @@ html[data-palette="blue"][data-theme="light"] .command-dialog::backdrop { backgr
 @media print {
   :root { color-scheme: light; }
   body { color: #111; background: #fff; }
-  .site-header, .mobile-menu, .living-field, .green-tone-picker, .living-field-status, .site-footer, .quick-nav-button, .button, .writing-controls { display: none !important; }
+  .site-header, .mobile-menu, .living-field, .film, .film-veil, .green-tone-picker, .living-field-status, .site-footer, .quick-nav-button, .button, .writing-controls { display: none !important; }
   main { padding-top: 0; }
   .section { border-color: #ddd; }
   a { color: #111; text-decoration: underline; }

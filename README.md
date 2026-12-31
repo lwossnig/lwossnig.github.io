@@ -36,6 +36,16 @@ npm run stage
 
 The upload-ready static files will be in `_site/`. Do not hand-edit generated HTML unless the same change is also made in the relevant content file or `scripts/build.py`.
 
+## Background film
+
+`assets/film/` holds the background: fractal figures made of metal pearls, with short scenes between them. It needs WebGL2 and draws in a worker, away from the page.
+
+- `src/background.js` connects the film to the page: the pause button, the theme, the window size and the first figure of each page.
+- `assets/js/fractal.js` is the simple version with up to 30,000 pearls. It draws the first moments of every visit. It also takes over for visitors who prefer reduced motion or save data, and on computers without a suitable graphics chip.
+- A short test on arrival chooses the number of pearls: up to 800,000 for a figure on a fast computer and 160,000 on a phone. If the drawing falls behind, the film shows fewer pearls.
+
+In the browser console, `__film.seek(seconds)` shows a moment of the film, and `__film.stats()` shows its state.
+
 ## Use a custom domain
 
 Update `SITE_URL` near the top of `scripts/build.py` before rebuilding. This ensures canonical URLs, the sitemap, RSS, metadata and social-preview links use the correct public domain.

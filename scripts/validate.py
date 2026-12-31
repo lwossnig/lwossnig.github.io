@@ -25,6 +25,7 @@ class Inspector(HTMLParser):
         self.research_items = 0
         self.fractal_particle_count = ''
         self.fractal_toggle = False
+        self.film_script = False
         self.theme_toggle = False
         self.green_tone_picker = False
         self.green_tone_options = 0
@@ -41,6 +42,7 @@ class Inspector(HTMLParser):
         if 'data-research-item' in attrs: self.research_items += 1
         if 'data-living-field' in attrs: self.fractal_particle_count = attrs.get('data-particle-count', '')
         if 'data-field-toggle' in attrs: self.fractal_toggle = True
+        if tag == 'script' and attrs.get('type') == 'module' and attrs.get('src') == '/assets/film/src/background.js': self.film_script = True
         if 'data-theme-toggle' in attrs: self.theme_toggle = True
         if 'data-green-tone-picker' in attrs: self.green_tone_picker = True
         if 'data-green-tone-option' in attrs: self.green_tone_options += 1
@@ -88,6 +90,7 @@ for file in html_files:
     if not parser.main_id: errors.append(f'{rel}: missing #main-content')
     if parser.fractal_particle_count != '30000': errors.append(f'{rel}: living field must declare the 30,000-particle desktop tier')
     if not parser.fractal_toggle: errors.append(f'{rel}: missing fractal field pause control')
+    if not parser.film_script: errors.append(f'{rel}: missing background film')
     if not parser.theme_toggle: errors.append(f'{rel}: missing day/night theme control')
     if not parser.green_tone_picker: errors.append(f'{rel}: missing dark-green tone picker')
     if parser.green_tone_options != 5: errors.append(f'{rel}: expected five green tone presets, found {parser.green_tone_options}')
@@ -145,6 +148,7 @@ for interest in content.get('interests.json', []):
 required = [
     'assets/css/site.css','assets/js/site.js','assets/js/fractal.js','assets/js/fractal-worker.js','assets/js/writing.js','assets/js/research.js',
     'assets/img/favicon.svg','assets/img/icon-192.png','assets/img/icon-512.png','assets/img/og-card-v2.png','assets/img/og-card-blue.png','assets/img/og-card-mono.png',
+    'assets/film/src/background.js','assets/film/src/worker.js','assets/film/src/maker.js','assets/film/assets/planet.bin','assets/film/assets/sand.bin','assets/film/assets/tree.bin',
     'scripts/validate-fractals.mjs','rss.xml','sitemap.xml','robots.txt','site.webmanifest','.nojekyll',
 ]
 for rel in required:
@@ -219,7 +223,6 @@ for formation in (
     'Apollonian gasket',
     'Binary canopy',
     'Sierpiński carpet',
-    'Minkowski island',
     'Hilbert curve',
     'Recursive H-tree',
     'Gosper flowsnake',
@@ -227,7 +230,7 @@ for formation in (
     'Barnsley fern',
     'Heighway dragon',
     'Filled Julia · Basilica',
-    'Filled Julia · Douady rabbit',
+    'Brownian tree',
     'Filled Julia · Period-4 rosette',
 ):
     if formation not in fractal_script:

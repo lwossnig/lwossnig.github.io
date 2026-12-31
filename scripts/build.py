@@ -11,6 +11,8 @@ from textwrap import dedent
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 SITE_URL = "https://lwossnig.github.io"
+# Change this when styles or scripts change, so that no browser mixes old and new files.
+ASSET_VERSION = "film-1"
 
 profile = json.loads((CONTENT / "profile.json").read_text(encoding="utf-8"))
 roles = json.loads((CONTENT / "roles.json").read_text(encoding="utf-8"))
@@ -55,7 +57,7 @@ def absolute_url(url: str) -> str:
 
 def living_background() -> str:
     return dedent("""
-      <div class="living-field" data-living-field data-particle-count="30000" data-adaptive-density>
+      <div class="living-field" data-living-field data-film data-particle-count="30000" data-adaptive-density>
         <canvas aria-hidden="true"></canvas>
         <div class="living-field-vignette" aria-hidden="true"></div>
       </div>
@@ -203,7 +205,8 @@ def page(*, title: str, description: str, path: str, body: str, active: str | No
     if path.endswith("/") is False and path != "/404.html":
         canonical += "/"
     script_names = ["site.js", "fractal.js"] + (scripts or [])
-    script_tags = "".join(f'<script src="/assets/js/{e(name)}" defer></script>' for name in dict.fromkeys(script_names))
+    script_tags = "".join(f'<script src="/assets/js/{e(name)}?v={ASSET_VERSION}" defer></script>' for name in dict.fromkeys(script_names))
+    script_tags += '<script type="module" src="/assets/film/src/background.js"></script>'
     return dedent(f"""<!doctype html>
       <html lang="en">
       <head>
@@ -230,7 +233,7 @@ def page(*, title: str, description: str, path: str, body: str, active: str | No
         <meta name="twitter:description" content="{e(description)}">
         <meta name="twitter:image" content="{SITE_URL}{e(image)}">
         <script>(()=>{{const r=document.documentElement,q=new URLSearchParams(location.search),pv=['green','mono','blue'],tv=['light','dark'],gv=['editorial','mint','signal','interface','sage'],qp=q.get('palette'),qt=q.get('theme'),qg=q.get('tone'),p=pv.includes(qp)?qp:'mono',h=new Date().getHours();let t=tv.includes(qt)?qt:(h>=19||h<7?'dark':'light'),g=gv.includes(qg)?qg:'editorial';if(!tv.includes(qt))try{{const s=sessionStorage.getItem('leonard-theme-override');if(tv.includes(s))t=s}}catch(_){{}}if(!gv.includes(qg))try{{const s=localStorage.getItem('leonard-green-tone');if(gv.includes(s))g=s}}catch(_){{}}r.dataset.palette=p;r.dataset.theme=t;r.dataset.greenTone=g;r.style.colorScheme=t;window.__SITE_APPEARANCE__={{palette:p,theme:t,greenTone:g,carryPalette:pv.includes(qp),carryTheme:tv.includes(qt),carryTone:gv.includes(qg)}};const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=p==='mono'?(t==='dark'?'#0b0b0a':'#f8f7f5'):p==='blue'?(t==='dark'?'#0c1018':'#f8f8f6'):(t==='dark'?'#0d1016':'#fafaf9')}})()</script>
-        <link rel="stylesheet" href="/assets/css/site.css">
+        <link rel="stylesheet" href="/assets/css/site.css?v={ASSET_VERSION}">
         <script type="application/ld+json">{person_schema()}</script>{head}
         {script_tags}
       </head>

@@ -56,6 +56,25 @@
   const countText = toggle?.querySelector('[data-field-count]');
   if (!IS_GENERATION_WORKER && (!field || !canvas || !toggle || !stateText || !actionText)) return;
 
+  // The background film draws with its own clock and uses this engine for the
+  // first seconds. Where the film cannot run, this engine works alone.
+  const external = Boolean(field) && (field.hasAttribute('data-external-clock')
+    || (field.hasAttribute('data-film') && filmCanRun()));
+  function filmCanRun() {
+    const cores = navigator.hardwareConcurrency || 4;
+    return document.documentElement.dataset.palette === 'mono'
+      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      && cores > 2
+      && !(cores <= 4 && navigator.deviceMemory <= 4)
+      && navigator.connection?.saveData !== true
+      && 'noModule' in HTMLScriptElement.prototype
+      && typeof WebGL2RenderingContext !== 'undefined'
+      && typeof Worker !== 'undefined'
+      && 'transferControlToOffscreen' in HTMLCanvasElement.prototype;
+  }
+  // The worker loads the same version of this file.
+  const workerURL = IS_GENERATION_WORKER ? null
+    : new URL(`./fractal-worker.js${new URL(document.currentScript.src).search}`, document.currentScript.src);
   const motionQuery = IS_GENERATION_WORKER
     ? null
     : window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -658,16 +677,6 @@
     );
   }
 
-  function minkowskiIslandPoints(depth) {
-    return turtleCurvePoints(
-      'F+F+F+F',
-      { F: 'F+F-F-FF+F+F-F' },
-      depth,
-      Math.PI / 2,
-      'F',
-    );
-  }
-
   function sierpinskiArrowheadPoints(depth) {
     return turtleCurvePoints(
       'A',
@@ -897,6 +906,110 @@
         particle += 1;
       }
     }
+    return finalisePrebuiltStages(pointSets);
+  }
+
+  // Diffusion-limited aggregation (Witten and Sander, 1981). Grains walk at
+  // random and stick where they touch. One grain grows into a branching tree.
+  function brownianStages(limits) {
+    const nodeCount = Math.round(PARTICLE_COUNT * 0.5);
+    const size = 1024;
+    const middle = size / 2;
+    const grid = new Int32Array(size * size).fill(-1);
+    const coarse = new Uint8Array(128 * 128);
+    const x = new Float32Array(nodeCount);
+    const y = new Float32Array(nodeCount);
+    const parent = new Int32Array(nodeCount);
+    let draws = 0;
+    const random = () => hash32(Math.imul(draws++, 0x9e3779b1) ^ 0x3c6ef372) / 4294967296;
+    const occupy = (index) => {
+      const i = Math.round(x[index] + middle);
+      const j = Math.round(y[index] + middle);
+      grid[j * size + i] = index;
+      for (let b = -1; b <= 1; b += 1) for (let a = -1; a <= 1; a += 1) {
+        const c = clamp((i >> 3) + a, 0, 127);
+        const d = clamp((j >> 3) + b, 0, 127);
+        coarse[d * 128 + c] = 1;
+      }
+    };
+    occupy(0);
+    let reach = 1;
+    for (let index = 1; index < nodeCount; index += 1) {
+      const start = reach + 6;
+      let angle = random() * Math.PI * 2;
+      let px = Math.cos(angle) * start;
+      let py = Math.sin(angle) * start;
+      for (;;) {
+        const far = Math.hypot(px, py);
+        if (far > start * 1.6 + 30) {
+          // A walk that leaves comes back on the circle around the cluster.
+          angle = Math.atan2(py, px) + 2 * Math.atan((far - start) / (far + start) * Math.tan((random() - 0.5) * Math.PI));
+          px = Math.cos(angle) * start;
+          py = Math.sin(angle) * start;
+          continue;
+        }
+        const i = Math.round(px + middle);
+        const j = Math.round(py + middle);
+        let step = 1;
+        if (far > reach + 4) step = Math.max(1, far - reach - 2);
+        else if (!coarse[(j >> 3) * 128 + (i >> 3)]) step = 7;
+        else {
+          let hit = -1;
+          let nearest = 2.9;
+          for (let b = -1; b <= 1; b += 1) for (let a = -1; a <= 1; a += 1) {
+            const other = grid[(j + b) * size + i + a];
+            if (other < 0) continue;
+            const distance = (px - x[other]) ** 2 + (py - y[other]) ** 2;
+            if (distance < nearest) { nearest = distance; hit = other; }
+          }
+          if (hit >= 0) {
+            const length = Math.sqrt(nearest) || 1;
+            const k = Math.max(1.02, Math.min(1.3, length)) / length;
+            x[index] = x[hit] + (px - x[hit]) * k;
+            y[index] = y[hit] + (py - y[hit]) * k;
+            parent[index] = hit;
+            break;
+          }
+        }
+        angle = random() * Math.PI * 2;
+        px += Math.cos(angle) * step;
+        py += Math.sin(angle) * step;
+      }
+      occupy(index);
+      reach = Math.max(reach, Math.hypot(x[index], y[index]));
+      if (reach > middle - 20) reach = middle - 20;
+    }
+    // Branches that carry more of the tree are thicker.
+    const mass = new Float32Array(nodeCount).fill(1);
+    for (let index = nodeCount - 1; index > 0; index -= 1) mass[parent[index]] += mass[index];
+    const weight = new Float64Array(nodeCount);
+    let total = 0;
+    for (let index = 0; index < nodeCount; index += 1) {
+      total += mass[index] ** 0.62 - 0.9;
+      weight[index] = total;
+    }
+    const extra = PARTICLE_COUNT - nodeCount;
+    const owner = new Int32Array(PARTICLE_COUNT);
+    let cursor = 0;
+    for (let particle = 0; particle < PARTICLE_COUNT; particle += 1) {
+      if (particle < nodeCount) owner[particle] = particle;
+      else {
+        const goal = ((particle - nodeCount + 0.5) / extra) * total;
+        while (weight[cursor] < goal) cursor += 1;
+        owner[particle] = cursor;
+      }
+    }
+    const pointSets = limits.map((limit) => {
+      const last = Math.max(3, Math.round(limit * nodeCount));
+      return Array.from(owner, (node, particle) => {
+        let at = node;
+        while (at >= last) at = parent[at];
+        const width = limit < 0.01 ? 0.7 : 0.16 * Math.min(12, mass[node]) ** 0.5 + 0.11 * Math.log2(1 + mass[at] * limit);
+        const turn = randomFor(particle, 0, 0x71c3) * Math.PI * 2;
+        const spread = width * Math.sqrt(randomFor(particle, 1, 0x71c3)) * (particle < nodeCount && limit > 0.01 ? 0.35 : 1);
+        return { x: x[at] + Math.cos(turn) * spread, y: y[at] + Math.sin(turn) * spread };
+      });
+    });
     return finalisePrebuiltStages(pointSets);
   }
 
@@ -1223,6 +1336,7 @@
       throw new Error(message);
     }
 
+    const exposedBuffer = external && gl.createBuffer();
     const positionBuffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, positions.byteLength, gl.DYNAMIC_DRAW);
@@ -1258,7 +1372,7 @@
       resize() {
         gl.viewport(0, 0, canvas.width, canvas.height);
       },
-      draw() {
+      draw(size = 1, hover = 1, exposed = null) {
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.useProgram(program);
 
@@ -1271,11 +1385,15 @@
         gl.enableVertexAttribArray(locations.seed);
         gl.vertexAttribPointer(locations.seed, 1, gl.FLOAT, false, 0, 0);
 
+        if (exposed) {
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, exposedBuffer);
+          gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, exposed, gl.STREAM_DRAW);
+        }
         gl.uniform2f(locations.pointer, pointer.x, pointer.y);
         gl.uniform2f(locations.resolution, width, height);
-        gl.uniform1f(locations.pointerActive, pointer.active ? 1 : 0);
+        gl.uniform1f(locations.pointerActive, pointer.active ? hover : 0);
         gl.uniform1f(locations.holdRadius, LOCAL_HOLD_RADIUS);
-        gl.uniform1f(locations.dpr, dpr);
+        gl.uniform1f(locations.dpr, dpr * size);
         gl.uniform1f(locations.time, simulationTime);
         const greenToneMaterial = activeGreenToneMaterial();
         gl.uniform3f(
@@ -1302,11 +1420,13 @@
 
         gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.uniform1f(locations.glowPass, 1);
-        gl.drawArrays(gl.POINTS, 0, PARTICLE_COUNT);
+        if (exposed) gl.drawElements(gl.POINTS, exposed.length, gl.UNSIGNED_SHORT, 0);
+        else gl.drawArrays(gl.POINTS, 0, PARTICLE_COUNT);
 
         gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.uniform1f(locations.glowPass, 0);
-        gl.drawArrays(gl.POINTS, 0, PARTICLE_COUNT);
+        if (exposed) gl.drawElements(gl.POINTS, exposed.length, gl.UNSIGNED_SHORT, 0);
+        else gl.drawArrays(gl.POINTS, 0, PARTICLE_COUNT);
       },
     };
   }
@@ -1370,14 +1490,14 @@
   }
 
   function updateStatus(value) {
-    if (value === currentStatus) return;
+    if (external || value === currentStatus) return;
     currentStatus = value;
     stateText.textContent = value;
   }
 
   function formationState() {
     const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const scrollProgress = clamp(window.scrollY / scrollable, 0, 1);
+    const scrollProgress = external ? 0 : clamp(window.scrollY / scrollable, 0, 1);
     const journey = (
       initialFormationIndex + simulationTime / SHAPE_SECONDS + scrollProgress * 0.22
     ) % formations.length;
@@ -1725,11 +1845,6 @@
       levels: [1, 2, 3, 5, 8],
     },
     {
-      name: 'Minkowski island',
-      makePoints: minkowskiIslandPoints,
-      levels: [0, 1, 2, 3, 4],
-    },
-    {
       name: 'Hilbert curve',
       makePoints: hilbertPoints,
       levels: [1, 2, 3, 4, 6],
@@ -1779,20 +1894,10 @@
       stageScales: [0.2, 0.4, 0.63, 0.84, 1, 1],
     },
     {
-      name: 'Filled Julia · Douady rabbit',
-      levels: [4, 7, 13, 25, 50],
-      makeStages: () => juliaConnectedStages(
-        -0.122561166876653,
-        0.744861766619744,
-        -12 * Math.PI / 180,
-        {
-          criticalPeriod: 3,
-          bounds: [-1.75, 1.55, -1.25, 1.85],
-          attractionRadius: 0.06,
-          salt: 0x2d0ad7,
-        },
-      ),
-      stageScales: [0.2, 0.4, 0.63, 0.84, 1, 1],
+      // Film only: replaces the Douady rabbit, which looked like the rosette.
+      name: 'Brownian tree',
+      levels: [0.0035, 0.024, 0.11, 0.38, 1],
+      makeStages: () => brownianStages([0.0035, 0.024, 0.11, 0.38, 1]),
     },
     {
       name: 'Filled Julia · Period-4 rosette',
@@ -1829,10 +1934,10 @@
     const primaryRoutes = {
       '/': 0,
       '/about/': 2,
-      '/work/': 6,
+      '/work/': 5,
       '/interests/': 4,
-      '/writing/': 8,
-      '/research/': 12,
+      '/writing/': 7,
+      '/research/': 11,
     };
     const path = normalisePathname(pathname);
     if (Object.prototype.hasOwnProperty.call(primaryRoutes, path)) {
@@ -1851,7 +1956,7 @@
 
   const initialFormationIndex = IS_GENERATION_WORKER
     ? 0
-    : initialFormationIndexForPath(window.location.pathname);
+    : initialFormationIndexForPath(external ? '/' : window.location.pathname);
 
   function generateFormation(index) {
     const definition = formationDefinitions[index];
@@ -1931,6 +2036,11 @@
     if (!Number.isInteger(index) || index < 0 || index >= formations.length || !stages?.length) return;
     formations[index] = stages;
     formationMetrics[index] = metric;
+    if (external) {
+      fieldReady = true;
+      pending[index].resolve();
+      return;
+    }
     if (index !== initialFormationIndex || fieldReady) return;
 
     fieldReady = true;
@@ -1967,7 +2077,7 @@
     restGenerationRequested = generateRest;
     if (typeof Worker !== 'undefined') {
       try {
-        generationWorker = new Worker('/assets/js/fractal-worker.js');
+        generationWorker = new Worker(workerURL);
         generationWorker.addEventListener('message', (event) => {
           const message = event.data || {};
           if (message.type === 'formation') {
@@ -2003,7 +2113,51 @@
     initialiseFallback('Sierpiński triangle · static fallback');
   }
 
-  toggle.addEventListener('click', () => setPaused(!paused, true));
+  const pending = external && shapeNames.map(() => {
+    let resolve;
+    const ready = new Promise(done => { resolve = done; });
+    return { ready, resolve };
+  });
+  if (external) {
+    paused = true;
+    window.__field = {
+      names: shapeNames, seconds: SHAPE_SECONDS, count: PARTICLE_COUNT,
+      pathIndex: initialFormationIndexForPath, positions, seeds,
+      // The rest of the figures is only computed when a page needs it.
+      ready(index) {
+        if (!formations[index]) requestRemainingFormations();
+        return pending[index].ready;
+      },
+      available: index => Boolean(formations[index]),
+      // Centre and half size of the first piece on the screen.
+      seedBox(index) {
+        const m = measureFormation(formations[index][0]);
+        const f = formationTransform(index, stageScaleFor(index, 0));
+        const w = f.rotate ? m.height : m.width;
+        const h = f.rotate ? m.width : m.height;
+        return [f.driftX, f.driftY, w * 0.5 * f.scaleX, h * 0.5 * f.scaleY];
+      },
+      get animated() { return Boolean(renderer); },
+      snap(time) {
+        simulationTime = time;
+        snapToState();
+      },
+      step(time, delta, now) {
+        simulationTime = time - delta;
+        updatePhysics(delta, now);
+      },
+      paint(time, size = 1, hover = 1, exposed = null) {
+        simulationTime = time;
+        if (renderer) renderer.draw(size, hover, exposed);
+        else renderFallback();
+      },
+      resize() { fieldReady = false; resize(); fieldReady = true; },
+    };
+    resize();
+    startFormationGeneration(false);
+  }
+
+  if (!external) toggle.addEventListener('click', () => setPaused(!paused, true));
   window.addEventListener('pointermove', (event) => {
     if (event.pointerType === 'touch') return;
     pointer.active = true;
@@ -2016,6 +2170,7 @@
   window.addEventListener('blur', () => {
     pointer.active = false;
   });
+  if (external) return;
   window.addEventListener('site-theme-change', () => {
     if (fieldReady) render();
   });
